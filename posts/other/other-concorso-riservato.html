@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concorso pubblico, ingresso riservato | Francesco Santoro De Vico</title>
+    <meta name="description" content="Appunti di un ricercatore rientrato sui bandi CNR del 30 novembre 2026: un concorso pubblico a cui buona parte del pubblico non può partecipare. Con un test: puoi partecipare?">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://fsdv.eu/posts/other/other-concorso-riservato.html">
+    <meta property="og:title" content="Concorso pubblico, ingresso riservato">
+    <meta property="og:description" content="Appunti di un ricercatore rientrato, su una porta che gira in un solo verso. Tre domande sì/no: puoi partecipare ai bandi CNR?">
+    <meta property="og:image" content="https://fsdv.eu/img/post/other/concorso-riservato-og.jpg">
+    <meta property="og:locale" content="it_IT">
+    <script>document.documentElement.classList.add('js');setTimeout(function(){var b=document.body;if(b&&!b.classList.contains('is-loaded')){b.classList.add('is-loaded');document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('is-in')})}},2500);</script>
+    <link rel="stylesheet" href="/css/style.css?v=3">
+    <style>
+    /* CONCORSO PUBBLICO, INGRESSO RISERVATO. An essay about a door that only turns one way.
+       The page borrows from the paperwork it talks about: numbered articles, a protocol
+       strip, a rubber stamp in red ink. Night sky from the photo, stamp red as the one accent. */
+    .cr { --cr-stamp: #b8322a; --cr-sky: #9db8d8; background: var(--color-chalk); }
+    .cr .site-footer { margin-top: 0; }
+    .cr-clip { overflow-x: clip; }
+
+    /* hero: the photo, the empty chair, the stamp */
+    .cr-hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: var(--color-night); color: #fff; padding: calc(var(--nav-height) + 1rem) 0 clamp(1.6rem,3.5vw,3rem); }
+    .cr-hero picture, .cr-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+    .cr-hero img { transform: scale(1.06); transition: transform 2.4s var(--ease-out); }
+    .cr-on .cr-hero img { transform: scale(1); }
+    .cr-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,15,12,.35) 0%, rgba(13,15,12,0) 30%, rgba(13,15,12,.25) 55%, rgba(13,15,12,.92) 100%); pointer-events: none; }
+    .cr-hero .frame { position: relative; z-index: 2; width: 100%; }
+    .cr-hero .back-link { color: rgba(255,255,255,.85); }
+    .cr-hero .back-link:hover { color: #fff; }
+    .cr-proto { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: 1rem 0 .9rem; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--cr-sky); }
+    .cr-hero h1 { color: #fff; font-weight: 300; font-size: clamp(2.8rem,6vw,5.6rem); line-height: .96; margin: 0 0 1rem; max-width: 15ch; }
+    .cr-hero h1 em { display: block; font-style: italic; }
+    .cr-sub { max-width: 34rem; margin: 0; font-family: var(--font-display); font-size: clamp(1.25rem,2vw,1.6rem); line-height: 1.3; color: rgba(255,255,255,.88); }
+    .cr-by { margin: 1.2rem 0 0; font-family: var(--font-mono); font-size: .74rem; letter-spacing: .06em; color: rgba(255,255,255,.65); }
+
+    .cr-stamp { display: inline-block; padding: .35em .7em .3em; border: 3px solid currentColor; border-radius: 6px; color: var(--cr-stamp); font: 700 clamp(.9rem,1.6vw,1.2rem)/1 var(--font-mono); letter-spacing: .18em; text-transform: uppercase; transform: rotate(-8deg); mix-blend-mode: normal; box-shadow: inset 0 0 0 2px rgba(184,50,42,.0); }
+    .cr-hero .cr-stamp { position: absolute; z-index: 3; right: clamp(1rem,6vw,7rem); top: calc(var(--nav-height) + clamp(2rem,10vh,7rem)); font-size: clamp(1.1rem,2.4vw,1.9rem); color: #e2574c; background: rgba(13,15,12,.18); opacity: 0; transform: rotate(-11deg) scale(1.8); transition: opacity .25s .9s, transform .45s .9s cubic-bezier(.2,1.6,.4,1); }
+    .cr-on .cr-hero .cr-stamp { opacity: .92; transform: rotate(-11deg) scale(1); }
+    .cr-credit { position: absolute; z-index: 2; right: var(--gutter); bottom: .6rem; font-family: var(--font-mono); font-size: .62rem; color: rgba(255,255,255,.45); }
+
+    /* body */
+    .cr-body { padding: clamp(3.5rem,7vw,6rem) 0 clamp(2rem,4vw,3rem); }
+    .cr-col { max-width: 41rem; margin: 0 auto; padding: 0 var(--gutter); }
+    .cr-col p, .cr-col li { font-size: 1.14rem; line-height: 1.7; color: var(--color-ink); }
+    .cr-col p { margin: 0 0 1.25rem; }
+    .cr-open p { font-family: var(--font-display); font-size: clamp(1.5rem,2.4vw,1.95rem); line-height: 1.3; margin-bottom: .9rem; }
+    .cr-open p.cr-cut { color: var(--cr-stamp); }
+
+    .cr-art { margin: clamp(3.5rem,7vw,5.5rem) 0 1.4rem; }
+    .cr-art span { display: block; font-family: var(--font-mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--cr-stamp); margin-bottom: .5rem; }
+    .cr-art h2 { margin: 0; font-weight: 300; font-size: clamp(2.2rem,4.4vw,3.5rem); line-height: 1.04; color: var(--color-ink); }
+    .cr-col .cr-mine { font-size: .98rem; font-style: italic; color: #5a5f55; border-left: 2px solid var(--cr-stamp); padding-left: 1rem; }
+    .cr-col .cr-note { font-size: .92rem; color: #5a5f55; }
+    .cr-col .cr-punch { font-family: var(--font-display); font-size: clamp(1.5rem,2.4vw,1.9rem); line-height: 1.25; margin: 1.6rem 0; }
+    .cr a { color: inherit; text-decoration-color: var(--cr-stamp); text-underline-offset: .18em; }
+
+    /* the three requisites, as a form you cannot pass */
+    .cr-req { list-style: none; counter-reset: rq; margin: 1.8rem 0 2rem; padding: 0; border-top: 1px solid rgba(29,32,27,.18); }
+    .cr-req li { counter-increment: rq; position: relative; padding: 1rem 0 1rem 3.2rem; border-bottom: 1px solid rgba(29,32,27,.18); }
+    .cr-req li::before { content: counter(rq); position: absolute; left: 0; top: .85rem; width: 2.1rem; height: 2.1rem; display: grid; place-items: center; border: 1.5px solid var(--color-ink); font: 500 .9rem var(--font-mono); }
+
+    .cr-hundred { display: grid; grid-template-columns: auto 1fr; gap: 1.2rem; align-items: center; width: min(52rem, calc(100vw - 2 * var(--gutter))); margin: 2.6rem 50% 2.6rem; transform: translateX(-50%); padding: clamp(1.4rem,3vw,2.2rem); background: var(--color-night); color: #fff; }
+    .cr-hundred .n { font-family: var(--font-display); font-weight: 300; font-size: clamp(4.5rem,11vw,8.5rem); line-height: .85; }
+    .cr-hundred .n s { display: block; font-size: .38em; color: rgba(255,255,255,.45); text-decoration-color: var(--cr-stamp); text-decoration-thickness: 3px; }
+    .cr-hundred p { margin: 0; font-size: 1.05rem; line-height: 1.55; color: rgba(255,255,255,.85); }
+    .cr-hundred strong { color: #fff; }
+
+    /* 48 seats, 534 people */
+    .cr-seats { width: min(56rem, calc(100vw - 2 * var(--gutter))); margin: 2.4rem 50%; transform: translateX(-50%); }
+    .cr-dots { display: grid; grid-template-columns: repeat(auto-fill, minmax(11px,1fr)); gap: 4px; }
+    .cr-dots i { aspect-ratio: 1; border-radius: 50%; background: rgba(29,32,27,.16); transition: background .25s; }
+    .cr-dots i.seat { background: var(--cr-stamp); }
+    .cr-dots.go i.seat { animation: crpop .5s var(--ease-out) both; }
+    @keyframes crpop { from { transform: scale(0); } to { transform: scale(1); } }
+    .cr-legend { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin-top: .9rem; font-family: var(--font-mono); font-size: .76rem; color: #5a5f55; }
+    .cr-legend b { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .4rem; vertical-align: -1px; background: rgba(29,32,27,.16); }
+    .cr-legend b.seat { background: var(--cr-stamp); }
+    .cr-figs { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1rem; margin: 2rem 0 0; }
+    .cr-fig { border-top: 3px solid var(--color-ink); padding-top: .7rem; }
+    .cr-fig .v { display: block; font-family: var(--font-display); font-weight: 300; font-size: clamp(2.4rem,5vw,3.6rem); line-height: 1; color: var(--color-ink); }
+    .cr-fig .l { display: block; margin-top: .35rem; font-size: .88rem; line-height: 1.4; color: #4b5047; }
+    .cr-fig.red { border-top-color: var(--cr-stamp); }
+    .cr-fig.red .v { color: var(--cr-stamp); }
+
+    /* who stays outside */
+    .cr-out { list-style: none; margin: 1.4rem 0 1.6rem; padding: 0; }
+    .cr-out li { position: relative; padding: .55rem 0 .55rem 2rem; font-family: var(--font-display); font-size: clamp(1.35rem,2.2vw,1.7rem); line-height: 1.25; }
+    .cr-out li::before { content: '×'; position: absolute; left: 0; top: .45rem; font-family: var(--font-mono); font-size: 1.1rem; color: var(--cr-stamp); }
+
+    /* R&D chart */
+    .cr-chart { width: min(52rem, calc(100vw - 2 * var(--gutter))); margin: 2.4rem 50%; transform: translateX(-50%); padding: clamp(1.2rem,3vw,2rem); background: #fff; border: 1px solid rgba(29,32,27,.12); }
+    .cr-chart h3 { margin: 0 0 .3rem; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.4rem,2.4vw,1.8rem); color: var(--color-ink); }
+    .cr-chart .sub { margin: 0 0 1.2rem; font-size: .9rem; color: #5a5f55; }
+    .cr-years { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: 1.3rem; }
+    .cr-years button { padding: .35rem .65rem; border: 1px solid rgba(29,32,27,.25); background: none; font: 500 .78rem var(--font-mono); color: var(--color-ink); cursor: pointer; }
+    .cr-years button[aria-pressed="true"] { background: var(--color-ink); color: #fff; border-color: var(--color-ink); }
+    .cr-bars { position: relative; display: grid; gap: .55rem; }
+    .cr-bar { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; gap: .8rem; }
+    .cr-bar .k { font-size: .95rem; color: var(--color-ink); text-align: right; }
+    .cr-bar .t { position: relative; height: 2rem; }
+    .cr-bar .f { position: absolute; left: 0; top: 0; bottom: 0; background: #b9bdb2; transition: width .7s var(--ease-out); }
+    .cr-bar .f span { position: absolute; left: calc(100% + .5rem); top: 50%; transform: translateY(-50%); font: 500 .85rem var(--font-mono); white-space: nowrap; color: var(--color-ink); }
+    .cr-bar.it .k { font-weight: 600; }
+    .cr-bar.it .f { background: var(--cr-stamp); }
+    .cr-bar.eu .f { background: none; border: 1.5px dashed #6b7066; }
+    .cr-gap { margin: 1.2rem 0 0; font-family: var(--font-display); font-size: clamp(1.2rem,2vw,1.45rem); line-height: 1.3; color: var(--color-ink); min-height: 2.6em; }
+    .cr-chart .src { margin: .9rem 0 0; font-size: .78rem; line-height: 1.5; color: #6b7066; }
+
+    /* timeline: palazzo on the left, piazza on the right */
+    .cr-tl-wrap { background: var(--color-night); color: #fff; padding: clamp(3.5rem,7vw,6rem) 0; margin: clamp(3rem,6vw,5rem) 0; }
+    .cr-tl-wrap .cr-art span { color: #e2574c; }
+    .cr-tl-wrap .cr-art h2 { color: #fff; }
+    .cr-tl-intro { max-width: 41rem; margin: 0 auto 2.4rem; padding: 0 var(--gutter); }
+    .cr-tl-intro p { color: rgba(255,255,255,.8); font-size: 1.05rem; line-height: 1.6; }
+    .cr-lanes { max-width: 60rem; margin: 0 auto 1.4rem; padding: 0 var(--gutter); display: grid; grid-template-columns: 1fr 1fr; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
+    .cr-lanes span:first-child { text-align: right; padding-right: 2.2rem; color: var(--cr-sky); }
+    .cr-lanes span:last-child { padding-left: 2.2rem; color: #e2574c; }
+    .cr-tl { position: relative; max-width: 60rem; margin: 0 auto; padding: 0 var(--gutter); list-style: none; }
+    .cr-tl::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.22); }
+    .cr-tl li { position: relative; width: 50%; padding: 0 2.2rem 2rem 0; text-align: right; }
+    .cr-tl li.pz { margin-left: 50%; padding: 0 0 2rem 2.2rem; text-align: left; }
+    .cr-tl li::before { content: ''; position: absolute; top: .3rem; right: -6px; width: 11px; height: 11px; border-radius: 50%; background: var(--cr-sky); box-shadow: 0 0 0 4px var(--color-night); }
+    .cr-tl li.pz::before { right: auto; left: -6px; background: #e2574c; }
+    .cr-tl li.next::before { background: var(--color-night); border: 1.5px dashed #fff; }
+    .cr-tl time { display: block; font-family: var(--font-mono); font-size: .78rem; letter-spacing: .06em; color: rgba(255,255,255,.6); }
+    .cr-tl h4 { margin: .25rem 0 .3rem; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.25rem,2vw,1.5rem); line-height: 1.2; color: #fff; }
+    .cr-tl p { margin: 0; font-size: .95rem; line-height: 1.5; color: rgba(255,255,255,.78); }
+    .cr-tl .s { display: block; margin-top: .35rem; font-family: var(--font-mono); font-size: .7rem; }
+    .cr-tl .s a { color: var(--cr-sky); text-decoration: none; border-bottom: 1px solid rgba(157,184,216,.4); }
+    .cr-tl .s a:hover { color: #fff; }
+    .cr-tl li.pz .s a { color: #f08a80; border-bottom-color: rgba(240,138,128,.4); }
+    .js .cr-tl li { opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+    .js .cr-tl li.in { opacity: 1; transform: none; }
+
+    /* the quiz */
+    .cr-quiz { width: min(46rem, calc(100vw - 2 * var(--gutter))); margin: clamp(3rem,6vw,5rem) 50% 0; transform: translateX(-50%); padding: clamp(1.5rem,4vw,2.8rem); background: #f4efe2; border: 1px solid rgba(29,32,27,.18); position: relative; }
+    .cr-quiz::before { content: 'Modulo di autovalutazione, non ha valore legale'; display: block; margin-bottom: 1rem; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: #6b7066; }
+    .cr-quiz h2 { margin: 0 0 .4rem; font-weight: 300; font-size: clamp(2.2rem,4.4vw,3.2rem); line-height: 1; color: var(--color-ink); }
+    .cr-quiz > p { margin: 0 0 1.6rem; font-size: 1rem; color: #4b5047; }
+    .cr-q { padding: 1.1rem 0; border-top: 1px dashed rgba(29,32,27,.3); }
+    .cr-q p { margin: 0 0 .7rem; font-size: 1.05rem; line-height: 1.5; color: var(--color-ink); }
+    .cr-q p small { display: block; margin-top: .2rem; font-size: .85rem; color: #6b7066; }
+    .cr-q .yn { display: flex; gap: .5rem; }
+    .cr-q button { min-width: 4.5rem; padding: .5rem 1rem; border: 1.5px solid var(--color-ink); background: transparent; font: 500 .85rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--color-ink); cursor: pointer; transition: background .2s, color .2s; }
+    .cr-q button:hover { background: rgba(29,32,27,.08); }
+    .cr-q button[aria-pressed="true"] { background: var(--color-ink); color: #fff; }
+    .cr-res { position: relative; margin-top: 1.4rem; padding-top: 1.4rem; border-top: 1px solid rgba(29,32,27,.3); min-height: 7rem; }
+    .cr-res .cr-stamp { position: absolute; right: 0; top: 1.2rem; font-size: clamp(1rem,2.4vw,1.5rem); opacity: 0; transform: rotate(-9deg) scale(1.9); }
+    .cr-res.done .cr-stamp { opacity: .9; transform: rotate(-9deg) scale(1); transition: opacity .15s, transform .35s cubic-bezier(.2,1.6,.4,1); }
+    .cr-res.ok .cr-stamp { color: #2f6b3a; }
+    .cr-res h3 { margin: 0 0 .5rem; max-width: 70%; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.4rem,2.6vw,1.9rem); line-height: 1.2; color: var(--color-ink); }
+    .cr-res p { margin: 0 0 .5rem; max-width: 70%; font-size: 1rem; line-height: 1.55; color: #4b5047; }
+    .cr-res .wait { font-family: var(--font-mono); font-size: .82rem; color: #6b7066; }
+    .cr-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+    .cr-actions button { padding: .55rem 1rem; border: 0; background: var(--cr-stamp); color: #fff; font: 500 .8rem var(--font-mono); letter-spacing: .06em; cursor: pointer; }
+    .cr-actions button.ghost { background: none; color: var(--color-ink); border: 1.5px solid var(--color-ink); }
+    .cr-me { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px dashed rgba(29,32,27,.3); font-size: .95rem; color: #4b5047; }
+    .cr-me summary { cursor: pointer; font-family: var(--font-mono); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--color-ink); }
+    .cr-me ol { margin: .8rem 0 0; padding-left: 1.2rem; }
+    .cr-me li { margin-bottom: .3rem; }
+    .cr-me b { font-family: var(--font-mono); color: var(--cr-stamp); }
+
+    /* sources */
+    .cr-src { padding: clamp(3rem,6vw,5rem) 0 clamp(3rem,6vw,5rem); }
+    .cr-src h2 { font-weight: 300; font-size: clamp(1.8rem,3vw,2.4rem); margin: 0 0 1rem; color: var(--color-ink); }
+    .cr-src ul { list-style: none; margin: 0; padding: 0; }
+    .cr-src li { padding: .7rem 0; border-top: 1px solid rgba(29,32,27,.14); font-size: .92rem; line-height: 1.5; color: #3d4239; }
+    .cr-src li a { word-break: break-word; }
+    .cr-src .chk { margin-top: 1.4rem; font-size: .85rem; color: #6b7066; }
+
+    @media (max-width: 720px) {
+        .cr-hundred { grid-template-columns: 1fr; }
+        .cr-figs { grid-template-columns: repeat(2, minmax(0,1fr)); }
+        .cr-bar { grid-template-columns: 5.5rem 1fr; }
+        .cr-bar .t { margin-right: 3.4rem; }
+        .cr-lanes { display: none; }
+        .cr-tl::before { left: calc(var(--gutter) + 5px); }
+        .cr-tl li, .cr-tl li.pz { width: auto; margin-left: 0; padding: 0 0 1.8rem 2rem; text-align: left; }
+        .cr-tl li::before, .cr-tl li.pz::before { left: 0; right: auto; }
+        .cr-res h3, .cr-res p { max-width: 100%; }
+        .cr-res .cr-stamp { position: static; display: inline-block; margin-bottom: .8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .cr-hero img, .cr-hero .cr-stamp, .cr-bar .f, .js .cr-tl li { transition: none; }
+        .cr-dots.go i.seat { animation: none; }
+    }
+    </style>
+</head>
+<body class="cr">
+    <div id="site-header"></div>
+    <main class="cr-clip">
+
+        <header class="cr-hero">
+            <picture>
+                <source media="(max-width: 760px)" srcset="/img/post/other/concorso-riservato-900.jpg">
+                <img src="/img/post/other/concorso-riservato.jpg" alt="Una sedia vuota su un pianoro di pietre, di notte, sotto un cielo stellato. Sopra la sedia, la sagoma trasparente di una persona seduta: una lunga esposizione." fetchpriority="high">
+            </picture>
+            <span class="cr-stamp" aria-hidden="true">Riservato</span>
+            <div class="frame">
+                <a href="/hobbies/other.html" class="back-link">Altro</a>
+                <div class="cr-proto"><span>Prot. fsdv</span><span>Dicembre 2026</span><span>Lettura: 9 min</span></div>
+                <h1>Concorso pubblico, <em>ingresso riservato</em></h1>
+                <p class="cr-sub">Appunti di un ricercatore rientrato, su una porta che gira in un solo verso.</p>
+                <p class="cr-by">Francesco Santoro De Vico, dicembre 2026</p>
+            </div>
+            <span class="cr-credit">Foto: F. Santoro De Vico</span>
+        </header>
+
+        <section class="cr-body">
+            <div class="cr-col">
+                <div class="cr-open">
+                    <p>Il 30 novembre il CNR ha pubblicato otto bandi per assunzioni a tempo indeterminato. Ricercatori e tecnologi, concorso pubblico, per titoli ed esami.</p>
+                    <p>Ho aperto il primo con l&rsquo;entusiasmo di chi ha un assegno in scadenza.</p>
+                    <p class="cr-cut">L&rsquo;ho chiuso all&rsquo;articolo 4.</p>
+                </div>
+
+                <!-- 01 -->
+                <div class="cr-art reveal"><span>Art. 01</span><h2>Cosa dice la norma</h2></div>
+                <p>I bandi nascono dall&rsquo;articolo 1, comma 312, della legge 30 dicembre 2025, n. 199 (la legge di bilancio 2026). La norma autorizza gli enti pubblici di ricerca vigilati dal MUR ad assumere ricercatori e tecnologi a tempo indeterminato, con concorsi da bandire entro il 31 dicembre 2026. Prevede anche la possibilità di riservare fino al 50% dei posti al personale reclutato su progetti PNRR.</p>
+                <p>Le risorse le stabilisce il DM MUR 195 del 5 marzo 2026: 7,27 milioni di euro per il 2026 e 1,45 milioni l&rsquo;anno dal 2027. Metà del costo è coperta dalle facoltà assunzionali degli enti, metà da un aumento del fondo ordinario (FOE).</p>
+                <p>Fin qui, tutto bene. Poi si arriva ai requisiti.</p>
+                <p>Per partecipare servono tre condizioni. Tutte insieme.</p>
+                <ol class="cr-req">
+                    <li>Essere in servizio come ricercatore (o tecnologo) in un ente di ricerca vigilato dal MUR al 30 giugno 2025.</li>
+                    <li>Avere almeno 24 mesi nel profilo, anche non continuativi.</li>
+                    <li>Essere stati assunti a tempo determinato, con procedura pubblica, su progetti PNRR.</li>
+                </ol>
+                <p>La legge parla di una riserva &ldquo;fino al 50%&rdquo;. Nei bandi che ho letto (367.645 RIC, 367.646 RIC, 367.650 RIC e 367.651 TEC) i tre requisiti sono obbligatori per tutti i posti e non c&rsquo;è nessuna quota aperta. Le uniche riserve previste sono quelle di legge per le categorie protette. Nei fatti, quindi, la riserva è del 100%.</p>
+                <div class="cr-hundred reveal">
+                    <div class="n"><s>50%</s>100%</div>
+                    <p><strong>La legge dice &ldquo;fino al 50%&rdquo;.</strong> Nei quattro bandi letti per intero, i tre requisiti sono richiesti per tutti i posti, nell&rsquo;articolo 4. Non c&rsquo;è una quota aperta a chi non li ha.</p>
+                </div>
+                <p class="cr-mine">È una mia lettura: se mi sono perso una quota aperta, correggetemi.</p>
+
+                <!-- 02 -->
+                <div class="cr-art reveal"><span>Art. 02</span><h2>Il campione</h2></div>
+                <p>Ho sommato i posti delle otto schede. Sette bandi da ricercatore, uno per dipartimento: 33 posti. Un bando da tecnologo: 15 posti. Totale: 48.</p>
+                <p class="cr-note">(I 48 posti sono una mia somma: 31 verificati sui testi ufficiali dei bandi, gli altri 17 ripresi da concorsi.it.)</p>
+                <p>Per avere un ordine di grandezza: secondo la FLC CGIL, su circa 1.300 contratti PNRR del CNR, sono 534 le persone che hanno i requisiti. Il sindacato aggiunge che il conto è parziale, perché lascia fuori i contratti già scaduti.</p>
+
+                <figure class="cr-seats reveal" aria-label="534 pallini, uno per ogni persona con i requisiti secondo la FLC CGIL; 48 sono rossi, uno per ogni posto a bando.">
+                    <div class="cr-dots" id="crDots"></div>
+                    <figcaption class="cr-legend"><span><b></b>534 persone con i tre requisiti (stima FLC CGIL)</span><span><b class="seat"></b>48 posti a bando (mia somma)</span></figcaption>
+                    <div class="cr-figs">
+                        <div class="cr-fig"><span class="v">~1.300</span><span class="l">contratti PNRR al CNR (FLC CGIL)</span></div>
+                        <div class="cr-fig"><span class="v">534</span><span class="l">persone con i requisiti, conto parziale (FLC CGIL)</span></div>
+                        <div class="cr-fig red"><span class="v">48</span><span class="l">posti negli otto bandi</span></div>
+                        <div class="cr-fig"><span class="v">97</span><span class="l">stabilizzazioni CNR nel comunicato MUR del 9 marzo 2026</span></div>
+                    </div>
+                </figure>
+
+                <p>Il MUR, nel comunicato del 9 marzo 2026, assegnava al CNR 97 stabilizzazioni di ricercatori e tecnologi, su 276 complessive negli enti di ricerca. Il presidente del CNR, il 30 novembre, ha parlato di oltre mille interventi sul personale nel 2026, tra cui 306 posti a tempo indeterminato.</p>
+                <p>Non sono riuscito a far tornare questi numeri con i 48 posti a bando. Con ogni probabilità esistono altri canali: per esempio il comma 306 della stessa legge, dedicato ai ricercatori universitari a tempo determinato, o altre procedure. Non è un&rsquo;accusa, è un limite del mio conto. Ma il fatto che per capirlo non basti leggere i documenti pubblici dice già qualcosa.</p>
+
+                <!-- 03 -->
+                <div class="cr-art reveal"><span>Art. 03</span><h2>Chi resta fuori</h2></div>
+                <p>Restano fuori da questi bandi:</p>
+                <ul class="cr-out">
+                    <li>chi ha un assegno di ricerca all&rsquo;università;</li>
+                    <li>chi è dottorando;</li>
+                    <li>chi al 30 giugno 2025 lavorava all&rsquo;estero;</li>
+                    <li>chi non era ricercatore a tempo determinato su progetti PNRR in un ente vigilato dal MUR.</li>
+                </ul>
+                <p class="cr-punch">Non per merito. Per data e per tipo di contratto.</p>
+                <p>Io sono uno di questi. Sono partito con una Marie Skłodowska-Curie Action. Sono tornato in Italia per scelta, convinto di poter continuare qui il mio percorso. Oggi ho un assegno all&rsquo;Università di Padova, nel progetto Space It Up, che finisce tra circa un mese.</p>
+                <p>Il mio profilo, a questi concorsi, non viene valutato e giudicato insufficiente.<br>Non viene valutato e basta.</p>
+                <p class="cr-punch">Un concorso pubblico a cui buona parte del pubblico non può partecipare. È un ossimoro, solo che ha il protocollo e la firma digitale.</p>
+                <p>E poi c&rsquo;è il calendario. Bandi pubblicati il 30 novembre, scadenza il 30 dicembre alle 18:00: le domande si preparano durante le feste. Per chi ha i requisiti, s&rsquo;intende.</p>
+
+                <!-- 04 -->
+                <div class="cr-art reveal"><span>Art. 04</span><h2>Non è una guerra tra precari</h2></div>
+                <p>Lo dico chiaramente, perché è la parte che conta di più.</p>
+                <!-- CHANGED from the draft: the CdA reversal on renewals is dated 1 December in Il Fatto
+                     (1 Dec 2026, "è caduto il limite dei 30 mesi" after the CdA of that day), not 30 November. -->
+                <p>Stabilizzare chi lavora da anni negli enti di ricerca è giusto. Il problema non sono loro. Il 27 novembre i precari del CNR hanno occupato la sede centrale di Roma, e al primo dicembre l&rsquo;occupazione era ancora in corso. Secondo le stime sindacali sono circa 4mila: è una stima, i numeri ufficiali non esistono, e già questo è un dato. Chiedono fondi strutturali, la proroga della norma Madia sulle stabilizzazioni (che scade il 31 dicembre 2026) e il superamento del limite ai rinnovi dei contratti a termine. Su quest&rsquo;ultimo punto, secondo il Fatto Quotidiano, il CdA ha fatto marcia indietro il 1° dicembre. È la prova che protestare serve, ma anche che senza protesta non si muove nulla.</p>
+                <p>Il problema è il metodo. Invece di allargare la porta, ogni volta si decide chi può mettersi in fila. Il criterio non è &ldquo;chi è bravo&rdquo;, ma &ldquo;chi era dentro, in quel momento, con quel contratto&rdquo;. Così chi è dentro resta in bilico e chi è fuori resta fuori.</p>
+                <p>Il contesto aiuta a capire perché. Il finanziamento ordinario del CNR nel 2026 è di circa 734 milioni di euro, più o meno lo stesso del 2024 e del 2025. L&rsquo;Italia investe in ricerca e sviluppo l&rsquo;1,37% del PIL (Eurostat, dato 2023). La Germania il 3,10%.</p>
+
+                <figure class="cr-chart reveal" id="crChart">
+                    <h3>Spesa in ricerca e sviluppo, in % del PIL</h3>
+                    <p class="sub">Tutti i settori (imprese, Stato, università, non profit). Scegli l&rsquo;anno.</p>
+                    <div class="cr-years" role="group" aria-label="Anno"></div>
+                    <div class="cr-bars"></div>
+                    <p class="cr-gap" aria-live="polite"></p>
+                    <p class="src">Fonte: Eurostat, dataset <a href="https://ec.europa.eu/eurostat/databrowser/view/rd_e_gerdtot/default/table">rd_e_gerdtot</a> (GERD per settore, unità PC_GDP, settore TOTAL), versione aggiornata al 7 dicembre 2026, letta il 10 dicembre 2026. Media UE a 27: stima Eurostat (e). 2025: dati provvisori (p).</p>
+                </figure>
+
+                <p class="cr-punch">Con questi numeri ogni canale è stretto per forza. E ogni canale stretto diventa riservato.</p>
+            </div>
+        </section>
+
+        <!-- TIMELINE -->
+        <section class="cr-tl-wrap">
+            <div class="cr-tl-intro">
+                <div class="cr-art"><span>Allegato A</span><h2>Da uno sciopero a un&rsquo;occupazione</h2></div>
+                <p>Dallo sciopero di maggio 2025 all&rsquo;occupazione di novembre 2026. In azzurro il palazzo (norme, decreti, delibere), in rosso la piazza. Ogni voce porta alla sua fonte.</p>
+            </div>
+            <div class="cr-lanes" aria-hidden="true"><span>Palazzo</span><span>Piazza</span></div>
+            <ol class="cr-tl" id="crTl">
+                <li class="pz"><time datetime="2025-05-12">12 maggio 2025</time><h4>Sciopero dei precari di università e ricerca</h4><p>Presìdi e cortei in decine di città, da Roma a Genova, contro i tagli e la precarietà.</p><span class="s"><a href="https://www.ilpost.it/2025/05/12/sciopero-ricercatori-universita/">Il Post</a>, <a href="https://www.lindipendente.online/2025/05/12/oggi-scioperano-in-tutta-italia-i-precari-della-ricerca-delluniversita/">L&rsquo;Indipendente</a></span></li>
+                <li class="pz"><time datetime="2025-11-11">11 novembre 2025</time><h4>In piazza davanti a Montecitorio</h4><p>Oltre quattrocento precari di CNR, INFN, INAF, CREA e Stazione Zoologica, con la FLC CGIL, contro una legge di bilancio senza fondi per le stabilizzazioni.</p><span class="s"><a href="https://www.editorialedomani.it/fatti/stabilizzazione-utopia-protesta-precari-ricerca-cnr-roma-contro-manovra-yu5v4fa4">Domani</a>, <a href="https://www.ilfattoquotidiano.it/2025/11/12/soldi-per-le-armi-ma-non-ai-ricercatori-precari-cnr-in-piazza-contro-la-manovra-agricoltura-rischio-sismico-rinnovabili-cosi-il-nostro-lavoro-andra-perso/8192567/">Il Fatto Quotidiano</a></span></li>
+                <li class="pz"><time datetime="2025-12-05">5 dicembre 2025</time><h4>Le tende davanti al CNR</h4><p>I Precari Uniti del CNR avviano un presidio permanente davanti alla sede centrale di Roma.</p><span class="s"><a href="https://www.ilpost.it/2025/12/10/le-precarie-condizioni-del-cnr/">Il Post</a></span></li>
+                <li><time datetime="2025-12-30">30 dicembre 2025</time><h4>Legge di bilancio 2026, comma 312</h4><p>Concorsi entro il 2026 negli enti vigilati dal MUR, con riserva &ldquo;fino al 50%&rdquo; per il personale PNRR.</p><span class="s"><a href="https://www.mur.gov.it/sites/default/files/2026-03/Decreto%20Ministeriale%20n.%20195%20%20del%2005-03-2026.pdf">Testo nel DM 195/2026</a></span></li>
+                <li><time datetime="2026-03-09">9 marzo 2026</time><h4>Il MUR ripartisce i fondi</h4><p>276 stabilizzazioni di ricercatori e tecnologi negli enti di ricerca, 97 al CNR.</p><span class="s"><a href="https://www.mur.gov.it/it/news/lunedi-09032026/ricerca-dal-mur-607-milioni-assumere-2000-ricercatori-post-pnrr">MUR</a></span></li>
+                <li class="pz"><time datetime="2026-05-08">8 maggio 2026</time><h4>Una lettera al Quirinale</h4><p>I Precari Uniti scrivono al presidente Mattarella: chiedono un incontro e la proroga della norma Madia.</p><span class="s"><a href="https://www.editorialedomani.it/politica/italia/precari-cnr-lettera-mattarella-ricercatori-stabilizzazioni-legge-madia-k2x5w82f">Domani</a></span></li>
+                <li class="pz"><time datetime="2026-07-08">8 luglio 2026</time><h4>Il funerale della ricerca</h4><p>Flash mob davanti alla sede CNR di via dei Taurini, con CGIL, CISL e UIL: &ldquo;Senza stabilità la ricerca muore&rdquo;.</p><span class="s"><a href="https://www.editorialedomani.it/fatti/cnr-precari-funerale-ricerca-flash-mob-bpswidqc">Domani</a></span></li>
+                <li><time datetime="2026-09-24">24 settembre 2026</time><h4>Delibera 159: stop ai rinnovi oltre 30 mesi</h4><p>Il consiglio di amministrazione del CNR vieta di rinnovare i contratti a termine oltre i 30 mesi.</p><span class="s"><a href="https://www.ilfattoquotidiano.it/2026/12/01/cnr-prelievo-fondi-assunzioni-notizie/8588780/">Il Fatto Quotidiano</a>, <a href="https://www.ilpost.it/2026/12/01/protesta-cnr-tende-ricercatori-precari/">Il Post</a></span></li>
+                <li class="pz"><time datetime="2026-11-18">18 novembre 2026</time><h4>&ldquo;Concorsi per pochi&rdquo;</h4><p>La FLC CGIL denuncia: 534 persone con i requisiti su circa 1.300 contratti PNRR. Proclama uno sciopero al CNR per il 20 novembre.</p><span class="s"><a href="https://www.newsistruzione.it/2026/11/18/cnr-concorsi-precariato-denuncia-sindacale">Newsistruzione</a></span></li>
+                <li class="pz"><time datetime="2026-11-27">27 novembre 2026</time><h4>Occupata la sede centrale</h4><p>Dopo un&rsquo;assemblea nella Biblioteca Marconi, il personale occupa la sede del CNR a Roma. Si dorme nelle tende, nell&rsquo;atrio.</p><span class="s"><a href="https://www.ilfattoquotidiano.it/2026/11/27/occupazione-cnr-roma-precariato-notizie/8586073/">Il Fatto Quotidiano</a>, <a href="https://www.ilpost.it/2026/12/01/protesta-cnr-tende-ricercatori-precari/">Il Post</a></span></li>
+                <li><time datetime="2026-11-30">30 novembre 2026</time><h4>Escono gli otto bandi</h4><p>Domande aperte dalle 18:00. La stessa sera il presidente annuncia &ldquo;oltre mille interventi sul personale nel 2026&rdquo;.</p><span class="s"><a href="https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=37a0ceebe21b4e9f8508d52d8aef2c23">inPA</a>, <a href="https://www.ilfattoquotidiano.it/2026/12/01/cnr-prelievo-fondi-assunzioni-notizie/8588780/">Il Fatto Quotidiano</a></span></li>
+                <li><time datetime="2026-12-01">1 dicembre 2026</time><h4>Cade il limite dei 30 mesi</h4><p>Dopo oltre due ore di CdA, la delibera sui rinnovi viene superata; il prelievo sui fondi degli istituti è rinviato.</p><span class="s"><a href="https://www.ilfattoquotidiano.it/2026/12/01/cnr-prelievo-fondi-assunzioni-notizie/8588780/">Il Fatto Quotidiano</a></span></li>
+                <li class="next"><time datetime="2026-12-30T18:00">30 dicembre 2026, 18:00</time><h4>Scadenza delle domande</h4><p>Il giorno prima che scada la norma Madia.</p><span class="s"><a href="https://www.ilpost.it/2026/12/01/protesta-cnr-tende-ricercatori-precari/">Il Post (Madia, 31 dicembre)</a></span></li>
+            </ol>
+        </section>
+
+        <section class="cr-body" style="padding-top:0">
+            <div class="cr-col">
+                <!-- 05 -->
+                <div class="cr-art reveal"><span>Art. 05</span><h2>La fuga, e il rientro</h2></div>
+                <p>Si parla molto di fuga di cervelli. I dati ci sono, almeno in parte.</p>
+                <!-- CHANGED from the draft: ISTAT's -78mila for Italian graduates aged 25-34 refers to
+                     2019-2024 (report of 3 Aug 2026, p. "Saldo migratorio dei giovani laureati ... 2019-2024"). -->
+                <p>Secondo l&rsquo;ISTAT, nel 2025 sono espatriati 109mila cittadini italiani. Tra i laureati di 25-34 anni, tra il 2019 e il 2024 il saldo migratorio degli italiani è negativo per 78mila persone, compensato solo dall&rsquo;arrivo di laureati stranieri.</p>
+                <p>L&rsquo;ISTAT però non sa che cosa hanno studiato le persone che partono. Non ho trovato dati ufficiali che contino i ricercatori che se ne vanno.<br>Figuriamoci quelli che provano a tornare.</p>
+                <p>L&rsquo;Europa finanzia la mobilità: io ne sono un prodotto. L&rsquo;Italia invece non progetta il rientro. Si parte con un contratto europeo, si rientra con un assegno, e quando arriva il momento di stabilizzare la porta è già stata assegnata.</p>
+                <p>Quindi la domanda che mi faccio è la stessa di tanti colleghi: restare in fila davanti a una porta riservata, o ripartire.</p>
+                <p class="cr-punch">Non per rabbia. Per aritmetica.</p>
+                <p>Il resto sono dettagli logistici.</p>
+
+                <!-- QUIZ -->
+                <div class="cr-quiz" id="crQuiz">
+                    <h2>Puoi partecipare?</h2>
+                    <p>Tre domande, sì o no. Sono i requisiti dell&rsquo;articolo 4 dei bandi, in parole semplici.</p>
+                    <div class="cr-q" data-q="0">
+                        <p>1. Al 30 giugno 2025 eri in servizio come ricercatore o tecnologo in un ente pubblico di ricerca vigilato dal MUR?<small>Università, aziende ed enti stranieri non contano.</small></p>
+                        <div class="yn"><button type="button" data-v="1" aria-pressed="false">Sì</button><button type="button" data-v="0" aria-pressed="false">No</button></div>
+                    </div>
+                    <div class="cr-q" data-q="1">
+                        <p>2. Hai almeno 24 mesi in quel profilo, in quegli enti, anche non continuativi, contati fino alla scadenza del bando?</p>
+                        <div class="yn"><button type="button" data-v="1" aria-pressed="false">Sì</button><button type="button" data-v="0" aria-pressed="false">No</button></div>
+                    </div>
+                    <div class="cr-q" data-q="2">
+                        <p>3. Sei stato assunto a tempo determinato, con una procedura pubblica, su un progetto finanziato dal PNRR?<small>Un contratto a tempo determinato: non un assegno, non una borsa.</small></p>
+                        <div class="yn"><button type="button" data-v="1" aria-pressed="false">Sì</button><button type="button" data-v="0" aria-pressed="false">No</button></div>
+                    </div>
+                    <div class="cr-res" aria-live="polite">
+                        <span class="cr-stamp" aria-hidden="true"></span>
+                        <p class="wait">Rispondi alle tre domande.</p>
+                    </div>
+                    <!-- [CHECK: the author's own three answers; confirm they are No, No, No] -->
+                    <details class="cr-me">
+                        <summary>Le mie risposte</summary>
+                        <ol>
+                            <li><b>No.</b> Al 30 giugno 2025 non ero in un ente di ricerca vigilato dal MUR.</li>
+                            <li><b>No.</b> Zero mesi da ricercatore in quegli enti.</li>
+                            <li><b>No.</b> Ho un assegno di ricerca all&rsquo;università, non un contratto PNRR in un ente.</li>
+                        </ol>
+                        <p>Tre no. Non serve aprire l&rsquo;articolo 5.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="cr-src">
+            <div class="cr-col">
+                <h2>Fonti</h2>
+                <ul>
+                    <li>Legge 30 dicembre 2025, n. 199, art. 1, commi 312-315, testo riportato nel <a href="https://www.mur.gov.it/sites/default/files/2026-03/Decreto%20Ministeriale%20n.%20195%20%20del%2005-03-2026.pdf">DM MUR n. 195 del 5 marzo 2026</a>.</li>
+                    <li>Testi dei bandi CNR letti integralmente: <a href="https://www.urp.cnr.it/system/files?file=2026-11%2FBando-367.645-RIC_signed.pdf">367.645 RIC</a>, <a href="https://www.urp.cnr.it/system/files?file=2026-11%2FBando-367.646-RIC_signed.pdf">367.646 RIC</a>, <a href="https://www.urp.cnr.it/system/files?file=2026-11%2FBando-367.650-RIC_signed.pdf">367.650 RIC</a>, <a href="https://www.urp.cnr.it/system/files?file=2026-11%2FBando-367.651-TEC_signed.pdf">367.651 TEC</a>.</li>
+                    <li><a href="https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=37a0ceebe21b4e9f8508d52d8aef2c23">Scheda inPA del bando 367.645 RIC</a> (apertura 30/11/2026 ore 18:00, chiusura 30/12/2026 ore 18:00).</li>
+                    <li>Bandi 367.644, 367.647, 367.648 e 367.649 RIC: posti ripresi da concorsi.it. Schede ufficiali su inPA e su <a href="https://selezionionline.cnr.it">selezionionline.cnr.it</a>.</li>
+                    <li>MUR, <a href="https://www.mur.gov.it/it/news/lunedi-09032026/ricerca-dal-mur-607-milioni-assumere-2000-ricercatori-post-pnrr">&ldquo;Ricerca: dal MUR 60,7 milioni per assumere 2.000 ricercatori post PNRR&rdquo;</a> (9 marzo 2026).</li>
+                    <li>Newsistruzione, <a href="https://www.newsistruzione.it/2026/11/18/cnr-concorsi-precariato-denuncia-sindacale">&ldquo;CNR: concorsi per pochi e precariato escluso, la denuncia sindacale&rdquo;</a> (18 novembre 2026).</li>
+                    <li>Il Post, <a href="https://www.ilpost.it/2026/12/01/protesta-cnr-tende-ricercatori-precari/">&ldquo;I ricercatori precari si sono accampati dentro al CNR&rdquo;</a> (1 dicembre 2026).</li>
+                    <li>Il Fatto Quotidiano, <a href="https://www.ilfattoquotidiano.it/2026/12/01/cnr-prelievo-fondi-assunzioni-notizie/8588780/">occupazione e annunci del presidente CNR</a> (1 dicembre 2026).</li>
+                    <li>Il Post, <a href="https://www.ilpost.it/2026/09/25/cnr-precariato-bilancio/">&ldquo;I ricercatori del CNR si sentono più che altro ricercatori di soldi&rdquo;</a> (25 settembre 2026).</li>
+                    <li>ISTAT, <a href="https://www.istat.it/comunicato-stampa/migrazioni-interne-e-internazionali-della-popolazione-residente-anni-2024-2025/">&ldquo;Migrazioni interne e internazionali della popolazione residente, anni 2024-2025&rdquo;</a> (3 agosto 2026).</li>
+                    <li>Eurostat, dataset <a href="https://ec.europa.eu/eurostat/databrowser/view/rd_e_gerdtot/default/table">rd_e_gerdtot</a>, &ldquo;Gross domestic expenditure on R&amp;D (GERD) by sector of performance&rdquo;, unità % del PIL, tutti i settori.</li>
+                    <li>Linea del tempo, in più: Il Post, <a href="https://www.ilpost.it/2025/05/12/sciopero-ricercatori-universita/">sciopero del 12 maggio 2025</a>; L&rsquo;Indipendente, <a href="https://www.lindipendente.online/2025/05/12/oggi-scioperano-in-tutta-italia-i-precari-della-ricerca-delluniversita/">12 maggio 2025</a>; Domani, <a href="https://www.editorialedomani.it/fatti/stabilizzazione-utopia-protesta-precari-ricerca-cnr-roma-contro-manovra-yu5v4fa4">11 novembre 2025</a>, <a href="https://www.editorialedomani.it/politica/italia/precari-cnr-lettera-mattarella-ricercatori-stabilizzazioni-legge-madia-k2x5w82f">lettera a Mattarella</a>, <a href="https://www.editorialedomani.it/fatti/cnr-precari-funerale-ricerca-flash-mob-bpswidqc">funerale della ricerca</a>; Il Post, <a href="https://www.ilpost.it/2025/12/10/le-precarie-condizioni-del-cnr/">presidio di dicembre 2025</a>; Il Fatto Quotidiano, <a href="https://www.ilfattoquotidiano.it/2026/11/27/occupazione-cnr-roma-precariato-notizie/8586073/">occupazione del 27 novembre 2026</a>.</li>
+                </ul>
+                <p class="chk">Fonti riscontrate il 10 dicembre 2026. Le opinioni sono mie; le cifre sono delle fonti indicate.</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="/js/components.js?v=3"></script>
+    <script>
+    (function () {
+        requestAnimationFrame(function () { setTimeout(function () { document.body.classList.add('cr-on'); }, 60); });
+
+        /* 534 people, 48 seats */
+        var dots = document.getElementById('crDots');
+        if (dots) {
+            var html = '';
+            for (var i = 0; i < 534; i++) html += '<i' + (i % 11 === 5 && i < 528 ? ' class="seat"' : '') + '></i>';
+            dots.innerHTML = html;
+            var seats = dots.querySelectorAll('.seat');
+            seats.forEach(function (s, k) { s.style.animationDelay = (k * 18) + 'ms'; });
+        }
+
+        /* Eurostat rd_e_gerdtot, PC_GDP, TOTAL; dataset updated 2026-12-07 */
+        var Y = ['2019','2020','2021','2022','2023','2024','2025'];
+        var D = [
+            { k: 'Germania', c: '', v: [3.09,3.06,3.05,3.03,3.10,3.12,3.07] },
+            { k: 'Media UE-27', c: 'eu', v: [2.20,2.28,2.23,2.22,2.25,2.25,2.23] },
+            { k: 'Francia', c: '', v: [2.20,2.27,2.21,2.22,2.17,2.18,2.19] },
+            { k: 'Spagna', c: '', v: [1.24,1.40,1.40,1.40,1.50,1.50,1.50] },
+            { k: 'Italia', c: 'it', v: [1.46,1.50,1.41,1.37,1.37,1.40,1.37] }
+        ];
+        var chart = document.getElementById('crChart');
+        if (chart) {
+            var yb = chart.querySelector('.cr-years'), bars = chart.querySelector('.cr-bars'), gap = chart.querySelector('.cr-gap');
+            var fmt = function (x) { return x.toFixed(2).replace('.', ','); };
+            bars.innerHTML = D.map(function (d) { return '<div class="cr-bar ' + d.c + '"><span class="k">' + d.k + '</span><div class="t"><div class="f" style="width:0"><span></span></div></div></div>'; }).join('');
+            yb.innerHTML = Y.map(function (y) { return '<button type="button" data-y="' + y + '" aria-pressed="false">' + y + (y === '2025' ? ' (p)' : '') + '</button>'; }).join('');
+            var MAX = 3.4;
+            function show(y) {
+                var j = Y.indexOf(y);
+                yb.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.y === y ? 'true' : 'false'); });
+                bars.querySelectorAll('.cr-bar').forEach(function (el, i) {
+                    var f = el.querySelector('.f');
+                    f.style.width = (D[i].v[j] / MAX * 100) + '%';
+                    f.querySelector('span').textContent = fmt(D[i].v[j]) + '%';
+                });
+                var it = D[4].v[j], de = D[0].v[j];
+                gap.textContent = 'Nel ' + y + ', per ogni euro che l’Italia spende in ricerca e sviluppo in rapporto al PIL, la Germania ne spende ' + fmt(de / it) + '.';
+            }
+            yb.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.dataset.y); });
+            var started = false;
+            var start = function () { if (!started) { started = true; show('2023'); } };
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(function (es, o) { es.forEach(function (en) { if (en.isIntersecting) { start(); o.disconnect(); } }); }, { threshold: .35 }).observe(chart);
+            } else start();
+            setTimeout(start, 4000);
+        }
+
+        /* reveal timeline rows and the dots */
+        var rows = document.querySelectorAll('#crTl li');
+        if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (es) {
+                es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+            }, { rootMargin: '0px 0px -8% 0px' });
+            rows.forEach(function (r) { io.observe(r); });
+            if (dots) new IntersectionObserver(function (es, o) { es.forEach(function (en) { if (en.isIntersecting) { dots.classList.add('go'); o.disconnect(); } }); }, { threshold: .3 }).observe(dots);
+        } else {
+            rows.forEach(function (r) { r.classList.add('in'); });
+        }
+
+        /* the quiz */
+        var quiz = document.getElementById('crQuiz');
+        if (quiz) {
+            var ans = [null, null, null], res = quiz.querySelector('.cr-res'), stamp = res.querySelector('.cr-stamp');
+            var LABEL = ['in servizio in un ente vigilato dal MUR al 30 giugno 2025', '24 mesi nel profilo', 'contratto a tempo determinato su PNRR'];
+            var url = location.href.split('#')[0];
+            function render() {
+                quiz.querySelectorAll('.cr-q').forEach(function (q, i) {
+                    q.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', ans[i] !== null && String(ans[i]) === b.dataset.v ? 'true' : 'false'); });
+                });
+                var n = ans.filter(function (a) { return a !== null; }).length;
+                res.classList.remove('done', 'ok');
+                res.querySelectorAll(':scope > :not(.cr-stamp)').forEach(function (el) { el.remove(); });
+                if (n < 3) {
+                    stamp.textContent = '';
+                    res.insertAdjacentHTML('beforeend', '<p class="wait">' + (n ? 'Ancora ' + (3 - n) + (3 - n === 1 ? ' domanda.' : ' domande.') : 'Rispondi alle tre domande.') + '</p>');
+                    return;
+                }
+                var ok = ans.every(function (a) { return a === 1; });
+                var miss = ans.map(function (a, i) { return a === 1 ? null : LABEL[i]; }).filter(Boolean);
+                void res.offsetWidth;
+                res.classList.add('done');
+                var msg;
+                if (ok) {
+                    res.classList.add('ok');
+                    stamp.textContent = 'Ammesso';
+                    msg = '<h3>Complimenti: puoi mandare la candidatura.</h3><p>Le domande chiudono il 30 dicembre 2026 alle 18:00, su Selezioni online del CNR. Buone feste, e buona scrittura.</p>';
+                } else {
+                    stamp.textContent = 'Non ammesso';
+                    msg = '<h3>Il tuo profilo non viene valutato. Non viene valutato e basta.</h3><p>Ti manca: ' + miss.join('; ') + '. Non conta quanto hai pubblicato, dove hai lavorato o cosa sai fare.</p>';
+                }
+                res.insertAdjacentHTML('beforeend', msg + '<div class="cr-actions"><button type="button" data-a="share">Condividi il test</button><button type="button" class="ghost" data-a="reset">Ricomincia</button></div>');
+            }
+            quiz.addEventListener('click', function (e) {
+                var b = e.target.closest('button');
+                if (!b) return;
+                if (b.dataset.v !== undefined) { ans[+b.closest('.cr-q').dataset.q] = +b.dataset.v; render(); return; }
+                if (b.dataset.a === 'reset') { ans = [null, null, null]; render(); return; }
+                if (b.dataset.a === 'share') {
+                    var ok = ans.every(function (a) { return a === 1; });
+                    var text = ok ? 'Ho fatto il test: posso partecipare ai concorsi CNR. Sono uno dei pochi. E tu?' : 'Ho fatto il test: non posso partecipare ai concorsi pubblici del CNR. E tu?';
+                    if (navigator.share) { navigator.share({ title: 'Puoi partecipare?', text: text, url: url + '#crQuiz' }).catch(function () {}); }
+                    else if (navigator.clipboard) { navigator.clipboard.writeText(text + ' ' + url + '#crQuiz').then(function () { b.textContent = 'Link copiato'; }); }
+                }
+            });
+        }
+    })();
+    </script>
+</body>
+</html>

@@ -479,7 +479,7 @@
                     msg = '<h3>Complimenti: puoi mandare la candidatura.</h3><p>Le domande chiudono il 30 dicembre 2026 alle 18:00, su Selezioni online del CNR. Buone feste, e buona scrittura.</p>';
                 } else {
                     stamp.textContent = 'Non ammesso';
-                    msg = '<h3>Il tuo profilo non viene valutato. Non viene valutato e basta.</h3><p>Ti manca: ' + miss.join('; ') + '. Non conta quanto hai pubblicato, dove hai lavorato o cosa sai fare.</p>';
+                    msg = '<h3>Non ammesso. </h3><p>Ti manca: ' + miss.join('; ') + '. Non conta quanto hai pubblicato, dove hai lavorato o cosa sai fare.</p>';
                 }
                 res.insertAdjacentHTML('beforeend', msg + '<div class="cr-actions"><button type="button" data-a="share">Condividi il test</button><button type="button" class="ghost" data-a="reset">Ricomincia</button></div>');
             }

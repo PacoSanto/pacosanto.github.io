@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<!--
+    /posts/photography/photography-Roman.html
+    "Looking Outward", the second half of a diptych with photography-Artemisii.html.
+    Same viewfinder system as the Artemis post (.vf frames, FRAME counter, numbered sections,
+    four-frame style timeline), scoped under .ro. Images are NASA's, downloaded once and
+    resized into /img/post/photography/roman-*.jpg; no hotlinking.
+
+    Verification notes (NASA pages read 10 Dec 2026, see Sources):
+      - Pixels: NASA calls the Carina mosaic "billion-pixel" and says the largest of the seven
+        images holds 10 gigapixels. The two are not in conflict: the 10-gigapixel one is the
+        Milky Way core mosaic ("a 10-gigapixel image containing over 300 million stars").
+        The post only quotes the 10 gigapixels, attached to the Milky Way core.
+      - Orion: the feature page says both "in just 11 hours" and "In just 10 hours of observation
+        time"; the press release says 10 hours. The post says "about ten hours".
+      - Beta Carinae, 113 light-years: on the hub page and the press release, not on its feature page.
+      - Fornax A: "a galaxy merger that began around 3 billion years ago" (press release).
+    TODO: Milky Way core distance (~26,000 ly) and LMC distance (~160,000 ly) are NOT stated on
+          the Roman pages; a NASA APOD gives ~160,000 ly for the LMC, other NASA pages 163,000 to
+          168,000. Confirm both against a NASA source before publishing, or keep the "about".
+    TODO: NASA describes no specific object around Beta Carinae; the text says only that the glare
+          is suppressed. Do not add claims about discs or planets around it.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Looking Outward | Francesco Santoro De Vico</title>
+    <meta name="description" content="The second half of a diptych: after Artemis II looked back at the Moon, the first images of NASA's Nancy Grace Roman Space Telescope look out, from Beta Carinae to a galaxy cluster 800 million light-years away.">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Looking Outward">
+    <meta property="og:description" content="From the lunar terminator to the clouds where worlds like ours begin: the first images of the Roman Space Telescope, read by a geologist.">
+    <meta property="og:image" content="https://fsdv.eu/img/post/photography/roman-og.jpg">
+    <meta property="og:url" content="https://fsdv.eu/posts/photography/photography-Roman.html">
+    <meta property="og:locale" content="en_GB">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script>document.documentElement.classList.add('js');setTimeout(function(){var b=document.body;if(b&&!b.classList.contains('is-loaded')){b.classList.add('is-loaded');document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('is-in')})}},2500);</script>
+    <link rel="stylesheet" href="/css/style.css?v=3">
+
+    <style>
+    /* ─────────────────────────────────────────────────────────────
+       Looking Outward
+
+       Signature: the reverse shot. Same viewfinder as The Last Frontier
+                  of Sight (crop marks, mono data strip, FRAME counter),
+                  plus a distance ladder: a log gauge of light travel
+                  time that climbs as you scroll from the Moon to Abell 3128.
+       Palette:   --sig      infrared amber, the colour Roman's images are
+                             mostly rendered in.
+                  --sig-alt  earthlight blue, carried over from the Artemis
+                             post, used for anything that looks back.
+       Everything scoped under .ro.
+       ───────────────────────────────────────────────────────────── */
+    .ro { --sig: #e3a35f; --sig-alt: #7ab3d4; background: var(--color-night); color: rgba(255,255,255,.86); }
+    .ro .site-footer { margin-top: 0; }
+    .ro-clip { overflow-x: clip; }
+
+    .ro-prog { position: fixed; z-index: 60; top: 0; left: 0; height: 2px; width: 100%; background: var(--sig); transform-origin: left; transform: scaleX(var(--p,0)); pointer-events: none; }
+    .ro-count { position: fixed; z-index: 40; right: var(--gutter); bottom: 1.2rem; display: flex; gap: .7rem; align-items: baseline; max-width: calc(100vw - 2 * var(--gutter)); padding: .55rem .9rem; background: rgba(8,10,14,.78); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.14); font: .72rem var(--font-mono); letter-spacing: .08em; color: rgba(255,255,255,.75); opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s; pointer-events: none; }
+    .ro-count.is-on { opacity: 1; transform: none; }
+    .ro-count b { color: var(--sig); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* hero */
+    .ro-hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; padding: calc(var(--nav-height) + 2rem) 0 clamp(2.5rem,6vw,5rem); }
+    .ro-hero-img { position: absolute; inset: 0; background: #000 url('/img/post/photography/roman-carina.jpg') center 45% / cover no-repeat; transform: scale(1.1); transition: transform 2.8s var(--ease-out); }
+    .is-loaded .ro-hero-img, .ro-on .ro-hero-img { transform: scale(1); }
+    .ro-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,10,14,.5) 0%, rgba(8,10,14,0) 30%, rgba(8,10,14,.55) 68%, var(--color-night) 100%); }
+    .ro-hero .frame { position: relative; z-index: 1; width: 100%; }
+    .ro-hero .back-link { color: rgba(255,255,255,.85); }
+    .ro-hero .back-link:hover { color: #fff; }
+    .ro-kick, .ro-cap { text-shadow: 0 1px 8px rgba(0,0,0,.8); }
+    .ro-kick { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; margin: 1.4rem 0 1rem; font: .76rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--sig); }
+    .ro-hero h1 { color: #fff; font-weight: 300; font-size: clamp(2.8rem,6.6vw,6.4rem); line-height: .98; margin: 0 0 1.4rem; max-width: 15ch; }
+    .ro-hero h1 em { display: block; font-style: italic; color: #f1dcc0; font-size: .46em; line-height: 1.15; margin-top: .5em; max-width: 26ch; }
+    .ro-cap { margin: 0; font: .72rem var(--font-mono); letter-spacing: .04em; color: rgba(255,255,255,.62); }
+
+    /* article */
+    .ro-body { max-width: 42rem; margin: 0 auto; padding: clamp(3rem,6vw,5rem) var(--gutter) 2rem; }
+    .ro-body p { margin: 0 0 1.5rem; font-size: 1.12rem; line-height: 1.78; color: rgba(255,255,255,.84); }
+    .ro-body strong { color: #fff; font-weight: 600; }
+    .ro-body a { color: #fff; text-decoration-color: var(--sig); text-underline-offset: .2em; }
+    .ro-lead::first-letter { float: left; font-family: var(--font-display); font-weight: 300; font-size: 5.6rem; line-height: .78; margin: .08em .1em 0 0; color: var(--sig); }
+    .ro-prev { display: flex; gap: 1rem; align-items: center; margin: 0 0 2.6rem; padding: .9rem 1rem; border: 1px solid rgba(122,179,212,.35); text-decoration: none; color: inherit; transition: border-color .3s, background .3s; }
+    .ro-prev:hover { border-color: var(--sig-alt); background: rgba(122,179,212,.06); }
+    .ro-prev img { width: 92px; height: 62px; object-fit: cover; flex: none; }
+    .ro-prev span { font-size: .95rem; line-height: 1.45; color: rgba(255,255,255,.78); }
+    .ro-prev small { display: block; font: .68rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--sig-alt); }
+    .ro-sec { margin: clamp(3.5rem,7vw,6rem) 0 1.4rem; }
+    .ro-sec small { display: block; margin-bottom: .6rem; font: .74rem var(--font-mono); letter-spacing: .14em; color: var(--sig); }
+    .ro-sec h2 { margin: 0; color: #fff; font-weight: 300; font-size: clamp(1.9rem,3.8vw,3rem); line-height: 1.08; }
+
+    /* the viewfinder frame, as in the Artemis post */
+    .vf { position: relative; margin: 2.8rem calc(-1 * clamp(0px, 6vw, 5rem)); }
+    .vf-in { position: relative; padding: 14px; }
+    .vf-in img, .vf-in video { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; background: #000; }
+    .vf-in::before, .vf-in::after, .vf-c::before, .vf-c::after { content: ''; position: absolute; width: 22px; height: 22px; border: 0 solid var(--sig); opacity: .85; pointer-events: none; }
+    .vf-in::before { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; }
+    .vf-in::after { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; }
+    .vf-c { position: absolute; inset: 0; pointer-events: none; }
+    .vf-c::before { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; }
+    .vf-c::after { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
+    .vf figcaption { display: flex; flex-wrap: wrap; gap: .3rem 1rem; padding: .7rem 14px 0; font-size: .86rem; line-height: 1.55; color: rgba(255,255,255,.66); }
+    .vf figcaption .id { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; font: .7rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--sig); flex: 0 0 100%; }
+    .vf figcaption .cr { flex: 0 0 100%; font: .68rem var(--font-mono); letter-spacing: .02em; color: rgba(255,255,255,.48); }
+    .vf.back .vf-in::before, .vf.back .vf-in::after, .vf.back .vf-c::before, .vf.back .vf-c::after { border-color: var(--sig-alt); }
+    .vf.back figcaption .id { color: var(--sig-alt); }
+
+    /* placeholders for the author's own material */
+    .vf.todo .vf-in { min-height: 14rem; display: grid; place-items: center; border: 1px dashed rgba(255,255,255,.28); text-align: center; }
+    .vf.todo .vf-in p { margin: 0; max-width: 30rem; padding: 1.2rem; font: .78rem/1.6 var(--font-mono); color: rgba(255,255,255,.55); }
+    .vf.todo .vf-in p b { display: block; margin-bottom: .4rem; color: var(--sig); font-weight: 500; letter-spacing: .1em; }
+    .ro-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .ro-pair > div { position: relative; }
+
+    /* 01: the distance ladder */
+    .ld { position: relative; max-width: 64rem; margin: clamp(2rem,5vw,3.5rem) auto; padding: 0 var(--gutter); }
+    .ld-gauge { display: none; }
+    .ld ol { list-style: none; margin: 0; padding: 0; }
+    .ld li { display: grid; grid-template-columns: 12rem 1fr; gap: 1.4rem; align-items: start; padding: 1.6rem 0; border-top: 1px solid rgba(255,255,255,.12); }
+    .ld li:last-child { border-bottom: 1px solid rgba(255,255,255,.12); }
+    .ld-th { position: relative; aspect-ratio: 16 / 10; background: #000; overflow: hidden; }
+    .ld-th img { width: 100%; height: 100%; object-fit: cover; }
+    .ld-th::before, .ld-th::after { content: ''; position: absolute; width: 14px; height: 14px; border: 0 solid var(--sig); }
+    .ld-th::before { top: 5px; left: 5px; border-width: 1.5px 0 0 1.5px; }
+    .ld-th::after { bottom: 5px; right: 5px; border-width: 0 1.5px 1.5px 0; }
+    .ld li.back .ld-th::before, .ld li.back .ld-th::after { border-color: var(--sig-alt); }
+    .ld-d { display: block; font: .74rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--sig); }
+    .ld li.back .ld-d { color: var(--sig-alt); }
+    .ld h3 { margin: .3rem 0 .45rem; color: #fff; font-weight: 300; font-size: clamp(1.5rem,2.6vw,2rem); line-height: 1.1; }
+    .ld p { margin: 0 0 .5rem; font-size: 1rem; line-height: 1.6; color: rgba(255,255,255,.76); }
+    .ld .lt { margin: 0; font: .76rem/1.55 var(--font-mono); color: rgba(255,255,255,.58); }
+    .ld .lt b { color: #fff; font-weight: 500; }
+    /* with JS: a sticky light-time gauge beside the rungs */
+    .ld.on { display: grid; grid-template-columns: 9rem 1fr; gap: clamp(1.2rem,3vw,2.6rem); }
+    .ld.on .ld-gauge { display: block; position: sticky; top: calc(var(--nav-height) + 1.5rem); height: calc(100vh - var(--nav-height) - 3rem); max-height: 40rem; }
+    .ld-bar { position: absolute; left: 1.1rem; top: .6rem; bottom: .6rem; width: 1px; background: rgba(255,255,255,.22); }
+    .ld-fill { position: absolute; left: 0; bottom: 0; width: 100%; height: var(--g,0%); background: var(--sig); transition: height .5s var(--ease-out); }
+    .ld-tick { position: absolute; left: 0; transform: translateY(50%); display: flex; align-items: center; gap: .55rem; padding: .25rem 0; background: none; border: 0; color: rgba(255,255,255,.5); font: .64rem var(--font-mono); letter-spacing: .06em; cursor: pointer; text-align: left; }
+    .ld-tick i { width: 9px; height: 9px; margin-left: calc(1.1rem - 4px); border-radius: 50%; border: 1.5px solid rgba(255,255,255,.5); background: var(--color-night); transition: background .3s, border-color .3s, transform .3s; }
+    .ld-tick span { opacity: 0; transition: opacity .3s; white-space: nowrap; }
+    .ld-tick.is-on span, .ld-tick:hover span, .ld-tick:nth-child(2) span, .ld-tick:last-child span { opacity: 1; }
+    .ld-tick.is-on { color: #fff; }
+    .ld-tick.is-on i { background: var(--sig); border-color: var(--sig); transform: scale(1.4); }
+    .ld-read { position: absolute; left: 0; top: -.4rem; transform: translateY(-100%); font: .68rem/1.4 var(--font-mono); color: rgba(255,255,255,.6); }
+    .ld-read b { display: block; color: var(--sig); font-weight: 500; font-size: .8rem; }
+    .ld.on li { opacity: .38; transition: opacity .5s; }
+    .ld.on li.is-on { opacity: 1; }
+
+    /* 02: the pair of darknesses */
+    .ro-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 64rem; margin: 2.8rem auto; padding: 0 var(--gutter); }
+    .ro-two .vf { margin: 0; }
+    .ro-two .vf-in img, .ro-two .vf-in video { aspect-ratio: 1; object-fit: cover; }
+    .ro-scrub { display: none; align-items: center; gap: .8rem; padding: .8rem 14px 0; font: .7rem var(--font-mono); letter-spacing: .06em; color: rgba(255,255,255,.6); }
+    .ro-scrub.on { display: flex; }
+    .ro-scrub input { flex: 1; accent-color: var(--sig); }
+    .ro-scrub button { padding: .35rem .7rem; border: 1px solid rgba(255,255,255,.3); background: none; color: #fff; font: inherit; cursor: pointer; }
+
+    /* 04: timeline, mirror below the line, window above */
+    .tl { max-width: 62rem; margin: clamp(2.5rem,5vw,4rem) auto; padding: 0 var(--gutter); }
+    .tl-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem,1fr)); gap: 1.6rem; }
+    .tl-item figure { position: relative; margin: 0; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+    .tl-item img { width: 100%; height: 100%; object-fit: contain; }
+    .tl-item h3 { margin: .8rem 0 .3rem; color: #fff; font-weight: 300; font-size: clamp(1.4rem,2.6vw,1.9rem); line-height: 1.1; }
+    .tl-item h3 small { display: block; margin-bottom: .35rem; font: .72rem var(--font-mono); letter-spacing: .1em; color: var(--sig-alt); }
+    .tl-item.out h3 small { color: var(--sig); }
+    .tl-item p { margin: 0; font-size: .98rem; line-height: 1.6; color: rgba(255,255,255,.74); }
+    .tl-axis, .tl-hint { display: none; }
+    .tl.on .tl-items { display: block; position: relative; }
+    .tl.on .tl-item { display: none; }
+    .tl.on .tl-item.is-on { display: grid; grid-template-columns: 1fr; }
+    .tl.on .tl-item figure { aspect-ratio: 16 / 9; }
+    .tl.on .tl-item figure::before, .tl.on .tl-item figure::after { content: ''; position: absolute; z-index: 1; width: 26px; height: 26px; border: 0 solid var(--sig-alt); pointer-events: none; }
+    .tl.on .tl-item.out figure::before, .tl.on .tl-item.out figure::after { border-color: var(--sig); }
+    .tl.on .tl-item figure::before { top: 10px; left: 10px; border-width: 1.5px 0 0 1.5px; }
+    .tl.on .tl-item figure::after { bottom: 10px; right: 10px; border-width: 0 1.5px 1.5px 0; }
+    .tl.on .tl-item .tx { display: grid; grid-template-columns: 13rem 1fr; gap: .4rem 1.6rem; padding-top: .4rem; min-height: 7.4rem; }
+    .tl.on .tl-axis { display: block; position: relative; height: 8.4rem; margin: 1.4rem .8rem 0; }
+    .tl.on .tl-hint { display: block; }
+    .tl-axis::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(255,255,255,.25); }
+    .tl-axis .lab { position: absolute; left: -.8rem; font: .62rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+    .tl-axis .lab.up { top: 0; color: var(--sig); }
+    .tl-axis .lab.dn { bottom: 0; color: var(--sig-alt); }
+    .tl-pt { position: absolute; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: .45rem; min-width: 48px; min-height: 48px; padding: 0; background: none; border: 0; color: rgba(255,255,255,.62); font: .74rem var(--font-mono); letter-spacing: .04em; cursor: pointer; white-space: nowrap; }
+    .tl-pt.dn { top: calc(50% - 7px); }
+    .tl-pt.up { bottom: calc(50% - 7px); flex-direction: column-reverse; }
+    .tl-pt i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.55); background: var(--color-night); transition: background .3s, border-color .3s, transform .3s; }
+    .tl-pt:hover i { border-color: var(--sig-alt); }
+    .tl-pt[aria-selected="true"] { color: #fff; }
+    .tl-pt[aria-selected="true"] i { background: var(--sig-alt); border-color: var(--sig-alt); transform: scale(1.35); }
+    .tl-pt.up[aria-selected="true"] i { background: var(--sig); border-color: var(--sig); }
+    .tl-hint { margin: .6rem 0 0; font: .7rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+
+    .ro-first { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; max-width: 62rem; margin: 2.4rem auto 0; padding: 0 var(--gutter); }
+    .ro-first div { padding: 1rem 0 0; border-top: 1.5px solid rgba(255,255,255,.3); }
+    .ro-first div:last-child { border-top-color: var(--sig); }
+    .ro-first h4 { margin: 0 0 .5rem; color: #fff; font-family: var(--font-display); font-weight: 300; font-size: 1.6rem; }
+    .ro-first p { margin: 0; font: .76rem/1.7 var(--font-mono); color: rgba(255,255,255,.66); }
+    .ro-first p b { color: #fff; font-weight: 500; }
+
+    .ro-body blockquote { margin: 3rem 0; padding: 0 0 0 1.6rem; border-left: 2px solid var(--sig); }
+    .ro-body blockquote p { margin: 0; font-family: var(--font-display); font-weight: 300; font-size: clamp(1.6rem,3.2vw,2.3rem); line-height: 1.22; color: #fff; }
+    .ro-rule { border: 0; border-top: 1px solid rgba(255,255,255,.14); margin: 3rem 0; }
+
+    /* sketches over Orion: radio switch, works without JS */
+    .sk .sk-r { position: absolute; opacity: 0; pointer-events: none; }
+    .sk-tabs { display: flex; gap: .4rem; margin-bottom: .7rem; }
+    .sk-tabs label { padding: .35rem .75rem; border: 1px solid rgba(255,255,255,.28); font: .7rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.7); cursor: pointer; }
+    #sk-p:checked ~ .sk-tabs label[for="sk-p"], #sk-c:checked ~ .sk-tabs label[for="sk-c"], #sk-f:checked ~ .sk-tabs label[for="sk-f"] { background: var(--sig); border-color: var(--sig); color: #111; }
+    .sk-r:focus-visible + .sk-r, .sk-r:focus-visible ~ .sk-tabs { outline: 1px solid var(--sig); outline-offset: 3px; }
+    .sk-stage { position: relative; }
+    .sk-stage img { max-height: none; }
+    .sk-stage .sk-o { position: absolute; inset: 0; width: 100%; height: 100%; background: none; opacity: 0; transition: opacity .5s; }
+    #sk-c:checked ~ .sk-stage .sk-cave, #sk-f:checked ~ .sk-stage .sk-phx { opacity: 1; }
+
+    /* Roman and Webb on Carina */
+    .wb-wide { position: relative; }
+    .wb-wide img { max-height: none; }
+    .wb-box { position: absolute; border: 1.5px solid #f6ead3; box-shadow: 0 0 0 1px rgba(0,0,0,.5); transition: box-shadow .3s, border-color .3s; }
+    .wb-box b { position: absolute; left: 0; bottom: 100%; margin-bottom: .3rem; font: 500 .64rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: #f6ead3; white-space: nowrap; text-shadow: 0 1px 4px #000; }
+    .wb:has(.wb-pair:hover) .wb-box { border-color: var(--sig); box-shadow: 0 0 0 1px rgba(0,0,0,.5), 0 0 0 9999px rgba(0,0,0,.35); }
+    .wb-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+    .wb-pair div { position: relative; }
+    .wb-pair img { aspect-ratio: 16 / 9; object-fit: cover; }
+    .wb-pair small { display: block; margin-top: .4rem; font: .66rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+
+    /* sources */
+    .ro-src { max-width: 42rem; margin: 0 auto; padding: 0 var(--gutter) clamp(3rem,6vw,5rem); }
+    .ro-src h3 { margin: 0 0 1rem; font: .74rem var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--sig); font-weight: 400; }
+    .ro-src ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,.14); }
+    .ro-src li { padding: .75rem 0; border-bottom: 1px solid rgba(255,255,255,.14); font-size: .95rem; }
+    .ro-src a { color: rgba(255,255,255,.85); text-decoration: none; background: linear-gradient(var(--sig), var(--sig)) 0 100% / 0 1px no-repeat; transition: background-size .35s var(--ease-out), color .3s; }
+    .ro-src a:hover { color: #fff; background-size: 100% 1px; }
+    .ro-note { margin: 1.8rem 0 0; font-size: .86rem; line-height: 1.6; color: rgba(255,255,255,.55); }
+    .ro-nav { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 2.2rem; }
+
+    @media (max-width: 760px) {
+        .vf { margin-left: 0; margin-right: 0; }
+        .ld li { grid-template-columns: 1fr; gap: .9rem; }
+        .ld.on { grid-template-columns: 1fr; }
+        .ld.on .ld-gauge { display: none; }
+        .ld.on li { opacity: 1; }
+        .ro-two, .ro-pair, .wb-pair { grid-template-columns: 1fr; }
+        .tl.on .tl-item .tx { grid-template-columns: 1fr; }
+        .tl-axis .lab { display: none; }
+        .tl-pt { font-size: .62rem; }
+        .ro-first { grid-template-columns: 1fr; }
+        .ro-count { bottom: .7rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .ro-hero-img { transform: none; transition: none; }
+        .ro-count, .tl-pt i, .ld-fill, .ld-tick i, .ld.on li { transition: none; }
+    }
+    </style>
+</head>
+<body class="has-cover ro">
+    <div class="ro-prog" id="ro-prog" aria-hidden="true"></div>
+    <div class="ro-count" id="ro-count" aria-hidden="true"><span>FRAME</span><b id="ro-id"></b><span id="ro-yr"></span></div>
+    <div id="site-header"></div>
+    <div class="ro-clip">
+
+    <header class="ro-hero">
+        <div class="ro-hero-img" role="img" aria-label="Part of the Carina Nebula Complex seen by the Roman Space Telescope: a cavity of pale blue gas ringed by orange clouds, dark threads of dust and thousands of stars with twelve-pointed spikes"></div>
+        <div class="frame">
+            <a href="/hobbies/photography.html" class="back-link">Photography</a>
+            <p class="ro-kick"><span>Space &amp; Science</span><span>December 2026</span></p>
+            <h1>Looking Outward<em>From the lunar terminator to the clouds where worlds like ours begin</em></h1>
+            <p class="ro-cap">Carina Nebula Complex, Nancy Grace Roman Space Telescope, released 7 December 2026. Credit: NASA, STScI, Caltech/IPAC</p>
+        </div>
+    </header>
+
+    <article class="ro-body">
+
+        <a class="ro-prev" href="/posts/photography/photography-Artemisii.html">
+            <img src="/img/post/photography/artemis-edge-of-darkness-1000.jpg" alt="" loading="lazy">
+            <span><small>First half of the diptych</small>The Last Frontier of Sight: Artemis II and the photographs that showed us ourselves.</span>
+        </a>
+
+        <p class="ro-lead">
+            Last time you were aboard Orion, looking back. This time you are standing on
+            the Moon. The regolith under your boots is grey and fine, and it holds a print
+            for as long as nothing disturbs it, which here can be a very long time. Behind
+            you the terminator cuts the ground in two: on one side crater rims burn white,
+            on the other there is only black. There is no air, so the sky does not turn
+            blue and the stars do not twinkle. They just stay where they are. Earth is
+            over your shoulder, and for once you do not turn round to look at it. In
+            <a href="/posts/photography/photography-Artemisii.html">The Last Frontier of Sight</a>
+            the camera was a mirror. Here it becomes a window.
+        </p>
+
+        <p>
+            In December 2026 NASA released seven first images from the Nancy Grace Roman
+            Space Telescope, launched on 30 August. Six come from its Wide Field
+            Instrument, an infrared camera of 300 megapixels that sees an area of sky
+            larger than the full Moon in a single shot. The seventh is a short video from
+            the Coronagraph Instrument, which does the opposite of a camera: it removes
+            light. Together they cover a range of distances that is hard to hold in
+            your head, so the first thing to do is climb it.
+        </p>
+
+        <!-- Section 1 -->
+        <div class="ro-sec reveal"><small>01</small><h2>The Distance Ladder</h2></div>
+
+        <p>
+            Each rung below is one picture. The number under it is how long its light
+            has travelled to reach us: the Moon's arrives in just over a second, the
+            farthest galaxy cluster's set off long before the first animals left fossils. As a geologist I
+            cannot help reading those numbers as stratigraphy.
+        </p>
+    </article>
+
+    <!-- distance ladder: plain list without JS; with JS a sticky light-time gauge follows the scroll -->
+    <section class="ld" id="ld" aria-label="Distance ladder from the Moon to Abell 3128">
+        <div class="ld-gauge" aria-hidden="true">
+            <div class="ld-read"><b id="ld-v">1.3 s</b><span id="ld-n">light time</span></div>
+            <div class="ld-bar" id="ld-bar"><div class="ld-fill" id="ld-fill"></div></div>
+        </div>
+        <ol>
+            <li class="back" data-ly="4.06e-8" data-short="Moon" data-t="1.3 seconds" data-id="art002e010208" data-yr="2026">
+                <div class="ld-th"><img src="/img/post/photography/artemis-edge-of-darkness-1000.jpg" alt="The lunar terminator photographed by Artemis II: crater rims lit at the edge of night" loading="lazy"></div>
+                <div>
+                    <span class="ld-d">The Moon, about 384,400 km</span>
+                    <h3>Where you are standing</h3>
+                    <p>The starting rung, from the Artemis post: Artemis II, &ldquo;The Edge of Darkness&rdquo;.</p>
+                    <p class="lt">Light time <b>about 1.3 seconds</b>.</p>
+                </div>
+            </li>
+            <li data-ly="113" data-t="113 years" data-id="Beta Carinae" data-yr="2026">
+                <div class="ld-th"><img src="/img/post/photography/roman-beta-carinae-poster.jpg" alt="Frame from Roman's coronagraph video: the masked glare of Beta Carinae as a blue-green speckled disc on dark blue" loading="lazy"></div>
+                <div>
+                    <span class="ld-d">Beta Carinae, about 113 light-years</span>
+                    <h3>A star, switched off</h3>
+                    <p>Also known as Miaplacidus. The coronagraph blocks more than 99.9999% of its light.</p>
+                    <p class="lt">Light time <b>113 years</b>: it left around 1913.</p>
+                </div>
+            </li>
+            <li data-ly="1500" data-short="Orion" data-t="1,500 years" data-id="Orion Nebula" data-yr="2026">
+                <div class="ld-th"><img src="/img/post/photography/roman-orion-sm.jpg" alt="Roman's mosaic of the Orion Nebula: blue cavities and orange clouds of gas and dust" loading="lazy"></div>
+                <div>
+                    <span class="ld-d">Orion Nebula, about 1,500 light-years</span>
+                    <h3>A nursery you can see without a telescope</h3>
+                    <p>Eight fields of view stitched together, about 1,800 square light-years, in about ten hours.</p>
+                    <p class="lt">Light time <b>1,500 years</b>: it left in the sixth century.</p>
+                </div>
+            </li>
+            <li data-ly="7500" data-short="Carina" data-t="7,500 years" data-id="Carina Nebula Complex" data-yr="2026">
+                <div class="ld-th"><img src="/img/post/photography/roman-carina-sm.jpg" alt="Roman's Carina Nebula Complex: pale blue cavity, orange clouds, dark dust filaments" loading="lazy"></div>
+                <div>
+                    <span class="ld-d">Carina Nebula Complex, about 7,500 light-years</span>
+                    <h3>Birth and death in one frame</h3>
+                    <p>A mini mosaic of three fields, about 19,000 square light-years, made in 9 hours; more than 2 million stars.</p>
+                    <p class="lt">Light time <b>7,500 years</b>: it left in the Neolithic.</p>
+                </div>
+            </li>
+            <!-- TODO: distance to the galactic centre is not on the Roman pages; ~26,000 ly to be confirmed on a NASA page -->
+            <li data-ly="26000" data-short="Galactic centre" data-t="about 26,000 years" data-id="Milky Way Core" data-yr="2026">
+                <div class="ld-th"><img src="/img/post/photography/roman-mw-sm.jpg" alt="Roman's mosaic of the Milky Way's core: a dense field of stars crossed by dark brown lanes of dust" loading="lazy"></div>
+                <div>
+                    <span class="ld-d">Milky Way core, about 26,000 light-years</span>
+                    <h3>Three hundred million stars</h3>
+                    <p>28 fields of view, the largest of the seven images at about 10 gigapixels, taken in under a day.</p>
+                    <p class="lt">Light time <b>about 26,000 years</b>: it left near the height of the last ice age.</p>
+                </div>
+            </li>
+            <!-- TODO: LMC distance is not on the Roman pages; NASA APOD gives ~160,000 ly, other NASA pages 163,000 to 168,000 -->
+            <li data-ly="160000" data-short="LMC" data-t="about 160,000 years" data-id="Large Magellanic Cloud" data-yr="2026">
+                <div class="ld-th"><img src="/img/post/photography/roman-lmc-sm.jpg" alt="Roman's view of the bar of the Large Magellanic Cloud: a carpet of orange stars with violet wisps of glowing gas" loading="lazy"></div>
+                <div>
+                    <span class="ld-d">Large Magellanic Cloud, about 160,000 light-years</span>
+                    <h3>Another galaxy, for calibration</h3>
+                    <p>About 28 hours with all eight filters, 2.5 terabytes of data, 10 to 15 million stars.</p>
+                    <p class="lt">Light time <b>about 160,000 years</b>: it left during the penultimate glaciation.</p>
+                </div>
+            </li>
+            <li data-ly="6.5e7" data-t="65 million years" data-id="Fornax A" data-yr="2026">
+                <div class="ld-th"><img src="/img/post/photography/roman-fornax-sm.jpg" alt="Roman's image of Fornax A: a large pale galaxy wrapped in faint shells and loops of stars, with the spiral NGC 1317 beside it" loading="lazy"></div>
+                <div>
+                    <span class="ld-d">Fornax A (NGC 1316), about 65 million light-years</span>
+                    <h3>A galaxy still digesting another</h3>
+                    <p>Shells of stars left by a merger that began around 3 billion years ago, in a single 9-hour view.</p>
+                    <p class="lt">Light time <b>65 million years</b>: it left just after the end of the Cretaceous.</p>
+                </div>
+            </li>
+            <li data-ly="8e8" data-t="800 million years" data-id="Abell 3128" data-yr="2026">
+                <div class="ld-th"><img src="/img/post/photography/roman-abell-sm.jpg" alt="Roman's image of galaxy cluster Abell 3128: hundreds of small fuzzy galaxies on black" loading="lazy"></div>
+                <div>
+                    <span class="ld-d">Abell 3128, about 800 million light-years</span>
+                    <h3>The top rung</h3>
+                    <p>A cluster of a few hundred galaxies; the only first image with spectra.</p>
+                    <p class="lt">Light time <b>800 million years</b>: it left in the Tonian, more than 250 million years before the Cambrian.</p>
+                </div>
+            </li>
+        </ol>
+    </section>
+
+    <article class="ro-body" style="padding-top:1rem">
+
+        <figure class="vf reveal" data-id="Abell 3128 spectra" data-yr="2026">
+            <div class="vf-in">
+                <img src="/img/post/photography/roman-abell-spec.jpg" width="1600" height="899" loading="lazy"
+                     alt="Roman's spectra of Abell 3128: every source in the field spread into a short vertical streak of colour, from blue to red">
+                <span class="vf-c"></span>
+            </div>
+            <figcaption>
+                <span class="id"><span>Abell 3128</span><span>Wide Field Instrument, spectra</span><span>Released 7 December 2026</span></span>
+                <span>The top rung, taken apart. Instead of a picture, every object in the field is spread into
+                its spectrum, a short streak of colour that can be read for distance and composition. Abell 3128
+                is the only one of the seven with this kind of data.</span>
+                <span class="cr">Credit: NASA, Caltech/IPAC, STScI; Image Processing: Robert Hurt (Caltech/IPAC), Alyssa Pagan (STScI), Joseph DePasquale (STScI), Dario Fadda (STScI), Vihang Mehta (Caltech/IPAC), Maxime Rizzo (NASA-GSFC)</span>
+            </figcaption>
+        </figure>
+
+        <!-- Section 2 -->
+        <div class="ro-sec reveal"><small>02</small><h2>Seeing Through Darkness</h2></div>
+
+        <p>
+            The Artemis frame I wrote about works because of a boundary. Along the
+            terminator the Sun is low, so every rim and boulder throws a long shadow, and
+            the relief that disappears at noon suddenly stands up. You see the shape of
+            the ground because the light is about to run out.
+        </p>
+        <p>
+            Roman's coronagraph works the other way round. A star is so bright that
+            anything near it is lost in the glare: NASA puts the contrast between a star
+            and its planets at hundreds of millions to one. So the instrument uses masks,
+            some the size of a coin and some as thin as a hair, and deformable mirrors
+            with thousands of actuators, to cancel the starlight and let the fainter light
+            around it through. In the video, Beta Carinae fades as the residual light is
+            corrected away, by more than 99.9999%.
+        </p>
+    </article>
+
+    <div class="ro-two">
+        <figure class="vf back reveal" data-id="art002e010208" data-yr="2026">
+            <div class="vf-in">
+                <img src="/img/post/photography/artemis-edge-of-darkness-1000.jpg" width="1000" height="667" loading="lazy"
+                     alt="The Moon's terminator from Artemis II: crater rims lit against the dark">
+                <span class="vf-c"></span>
+            </div>
+            <figcaption>
+                <span class="id"><span>art002e010208</span><span>6 April 2026</span></span>
+                <span>Seeing by the edge of the light. Credit: NASA.</span>
+            </figcaption>
+        </figure>
+        <figure class="vf reveal" data-id="Beta Carinae, Coronagraph" data-yr="2026">
+            <div class="vf-in">
+                <video id="ro-vid" src="/img/post/photography/roman-beta-carinae.mp4" poster="/img/post/photography/roman-beta-carinae-poster.jpg"
+                       muted loop playsinline autoplay controls preload="metadata"
+                       aria-label="Roman Coronagraph video: the glare of Beta Carinae, a speckled blue-green disc, fades frame by frame as the starlight is suppressed"></video>
+                <span class="vf-c"></span>
+            </div>
+            <div class="ro-scrub" id="ro-scrub">
+                <span>Glare</span><input type="range" min="0" max="1000" value="0" aria-label="Move through the coronagraph sequence"><span>Masked</span>
+                <button type="button" id="ro-play">Play</button>
+            </div>
+            <figcaption>
+                <span class="id"><span>Beta Carinae</span><span>Coronagraph Instrument</span><span>Released 7 December 2026</span></span>
+                <span>Seeing by taking the light away.</span>
+                <span class="cr">Credit: NASA, JPL, Caltech/IPAC, STScI; Image Processing: Garreth Ruane (JPL), Joon Seo (JPL), Robert Hurt (Caltech/IPAC)</span>
+            </figcaption>
+        </figure>
+    </div>
+
+    <article class="ro-body" style="padding-top:0">
+        <p>
+            What NASA shows here is not a planet. It is the test that has to work before
+            any planet can be seen: the coronagraph is a technology demonstration, built
+            to prove that direct imaging of planets around other stars can be done, on
+            the way to telescopes that might one day look for signs of life on
+            Earth-like worlds. I like the symmetry. The Moon taught us to read a surface
+            by the edge of its light. Roman is learning to read the dark next to a star
+            by putting the star out.
+        </p>
+
+        <!-- Section 3 -->
+        <div class="ro-sec reveal"><small>03</small><h2>Where the Regolith Was Born</h2></div>
+
+        <p>
+            Most of my working days are spent with lunar regolith, or with the simulants
+            we make on Earth to stand in for it: grains of plagioclase, pyroxene, olivine,
+            ilmenite and glass. Read as a list of elements, that is oxygen, silicon,
+            aluminium, calcium, magnesium, iron, titanium. None of them was made on the
+            Moon, or on Earth.
+        </p>
+        <p>
+            Hydrogen and most of the helium in the universe date from its first minutes.
+            Almost everything heavier was made later, inside stars: carbon, oxygen,
+            magnesium and silicon by fusion in their cores, and a large share of the iron
+            in the explosions that end some of them. Each generation of stars returns part
+            of this material to the gas between the stars, where some of it condenses into
+            fine dust of silicates and carbon. That enriched gas and dust is what the next
+            stars, and their planets, are made from.
+        </p>
+        <p>
+            This is where Orion and Carina come in, and where I want to be careful. The
+            atoms in my samples were not made in either of them. What the two nebulae show
+            is the stage that comes next: clouds of gas and dust, already enriched,
+            collapsing into new stars. In Orion, NASA points to young stars still wrapped in
+            dust and to discs of gas and dust that may form planets. In Carina, in NASA's
+            words, stars are &ldquo;bursting to life alongside others meeting their
+            demise&rdquo;: the making and the returning of matter in the same field of view.
+        </p>
+
+        <figure class="vf reveal" data-id="Orion Nebula" data-yr="2026">
+            <div class="vf-in">
+                <img src="/img/post/photography/roman-orion.jpg" width="1530" height="1600" loading="lazy"
+                     alt="Roman's mosaic of the Orion Nebula: a bright blue hollow at the centre, orange and brown clouds around it, red points of embedded young stars">
+                <span class="vf-c"></span>
+            </div>
+            <figcaption>
+                <span class="id"><span>Orion Nebula</span><span>Wide Field Instrument, 8 fields</span><span>Released 7 December 2026</span></span>
+                <span>About 1,500 light-years away, close and bright enough to be seen with the unaided eye.
+                Eight fields of view, about 1,800 square light-years, in about ten hours of observing.</span>
+                <span class="cr">Credit: NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Alyssa Pagan (STScI), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)</span>
+            </figcaption>
+        </figure>
+
+        <!-- Sketches: transparent SVGs drawn by /img/post/photography/sketches/orion_sketch.py over the
+             unchanged NASA image. The switch is three radio buttons, so it works without JavaScript. -->
+        <figure class="vf sk reveal" data-id="Orion Nebula, sketches" data-yr="2026">
+            <div class="vf-in">
+                <input class="sk-r" type="radio" name="sk" id="sk-p" aria-label="Photograph only">
+                <input class="sk-r" type="radio" name="sk" id="sk-c" checked aria-label="Cave sketch">
+                <input class="sk-r" type="radio" name="sk" id="sk-f" aria-label="Phoenix sketch">
+                <div class="sk-tabs" aria-hidden="true"><label for="sk-p">Photograph</label><label for="sk-c">Cave</label><label for="sk-f">Phoenix</label></div>
+                <div class="sk-stage">
+                    <img src="/img/post/photography/roman-orion.jpg" width="1530" height="1600" loading="lazy"
+                         alt="Roman's mosaic of the Orion Nebula: a bright blue hollow at the centre, orange and brown clouds around it">
+                    <img class="sk-o sk-cave" src="/img/post/photography/sketches/orion-cave.svg" width="1530" height="1600" loading="lazy"
+                         alt="Hand-drawn sketch over the nebula: the outline of the blue cavity drawn as a cave, with stalactites, stalagmites, a column and a tiny caver whose headlamp throws a cone of light">
+                    <img class="sk-o sk-phx" src="/img/post/photography/sketches/orion-phoenix.svg" width="1530" height="1600" loading="lazy"
+                         alt="Hand-drawn sketch over the nebula: a phoenix whose body follows the orange plume above the bright centre, wings along the reddish arms and a fanned tail over the blue cavity">
+                </div>
+                <span class="vf-c"></span>
+            </div>
+            <figcaption>
+                <span class="id"><span>Orion Nebula</span><span>Sketches over a NASA image</span></span>
+                <span>A cave carved not by water but by starlight: the blue hollow is gas cleared by the light and winds
+                of the young, massive stars at its centre. Above them the orange plume rises like a phoenix, a bird reborn
+                from fire, drawn over a place where stars are born.</span>
+                <span class="cr">The sketches are my interpretations, drawn over NASA&rsquo;s image by a script that follows the outlines
+                in the picture (cavity, reddish arms, plume). The photograph underneath is unchanged.
+                Image credit: NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Alyssa Pagan (STScI), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)</span>
+            </figcaption>
+        </figure>
+
+        <p>
+            About 4.6 billion years ago the Sun formed in a cloud like these, and the dust
+            in the disc around it ended up in the rocks of Earth and Moon. Then those rocks
+            were melted, crystallised, broken and ground by impacts, and the result is the
+            powder I sieve in the lab. So when I look at Roman's Orion I do not see the
+            birthplace of my samples. I see what it probably looked like: a picture of the
+            process, not of the place.
+        </p>
+
+        <!-- Section 4 -->
+        <div class="ro-sec reveal"><small>04</small><h2>The Timeline, Turned Round</h2></div>
+
+        <p>
+            The Artemis post placed four photographs on one line, at their true distance
+            in time. Here is the same line with one more frame. Below it, the pictures
+            that look back at us; above it, the one that looks away.
+        </p>
+    </article>
+
+    <!-- timeline: without JS, a grid of all frames; with JS, one stage and a clickable axis -->
+    <section class="tl" id="tl" aria-label="Five photographs, 1968 to 2026">
+        <div class="tl-items">
+            <div class="tl-item" data-i="0"><figure><img src="/img/post/photography/apollo8-earthrise.jpg" alt="Earthrise, Apollo 8, 1968" loading="lazy"></figure><div class="tx"><h3><small>1968, AS08-14-2383</small>Earthrise</h3><p>Apollo 8, 24 December 1968. Photograph by William Anders. Source: NASA.</p></div></div>
+            <div class="tl-item" data-i="1"><figure><img src="/img/post/photography/apollo17-blue-marble.jpg" alt="Blue Marble, Apollo 17, 1972" loading="lazy"></figure><div class="tx"><h3><small>1972, AS17-148-22727</small>Blue Marble</h3><p>Apollo 17, 7 December 1972. The whole sunlit face of the Earth in one frame. Source: NASA.</p></div></div>
+            <div class="tl-item" data-i="2"><figure><img src="/img/post/photography/voyager1-pale-blue-dot.jpg" alt="Pale Blue Dot revisited, Voyager 1, 1990, reprocessed 2020" loading="lazy"></figure><div class="tx"><h3><small>1990, PIA23645</small>Pale Blue Dot</h3><p>Voyager 1, 1990, reprocessed 2020. Earth from about six billion kilometres. Source: NASA/JPL-Caltech.</p></div></div>
+            <div class="tl-item" data-i="3"><figure><img src="/img/post/photography/artemis-edge-of-darkness-1000.jpg" alt="The Edge of Darkness, Artemis II, 2026" loading="lazy"></figure><div class="tx"><h3><small>April 2026, art002e010208</small>The Edge of Darkness</h3><p>Artemis II, 6 April 2026. The lunar terminator, the last frame of the first post. Source: NASA.</p></div></div>
+            <div class="tl-item out" data-i="4"><figure><img src="/img/post/photography/roman-carina.jpg" alt="Carina Nebula Complex, Roman Space Telescope, 2026" loading="lazy"></figure><div class="tx"><h3><small>December 2026, Roman first images</small>Carina Nebula Complex</h3><p>Roman, released 7 December 2026. The first frame on this line that looks away from home. Source: NASA, STScI, Caltech/IPAC.</p></div></div>
+        </div>
+        <div class="tl-axis" role="tablist" aria-label="Choose a frame" id="tl-axis">
+            <span class="lab up">Looking out</span><span class="lab dn">Looking back</span>
+            <button class="tl-pt dn" role="tab" aria-selected="true" data-i="0" style="left:0%"><i></i>1968</button>
+            <button class="tl-pt dn" role="tab" aria-selected="false" data-i="1" style="left:6.8%"><i></i>1972</button>
+            <button class="tl-pt dn" role="tab" aria-selected="false" data-i="2" style="left:37.3%"><i></i>1990</button>
+            <button class="tl-pt dn" role="tab" aria-selected="false" data-i="3" style="left:98.9%"><i></i>Apr 2026</button>
+            <button class="tl-pt up" role="tab" aria-selected="false" data-i="4" style="left:100%"><i></i>Dec 2026</button>
+        </div>
+        <p class="tl-hint">Years are to scale. Arrow keys move along the line.</p>
+    </section>
+
+    <div class="ro-first" aria-label="Three first looks">
+        <div><h4>Hubble</h4><p>Launched <b>24 April 1990</b>.</p></div>
+        <div><h4>Webb</h4><p>Launched <b>25 December 2021</b>. First science images released <b>July 2022</b>.</p></div>
+        <div><h4>Roman</h4><p>Launched <b>30 August 2026</b>. First images released <b>7 December 2026</b>, 99 days later.</p></div>
+    </div>
+
+    <article class="ro-body">
+
+        <figure class="vf reveal" data-id="Milky Way Core" data-yr="2026">
+            <div class="vf-in">
+                <img src="/img/post/photography/roman-mw.jpg" width="1446" height="1600" loading="lazy"
+                     alt="Roman's Milky Way core mosaic: a dense haze of stars, pale blue at the top and warm brown below, crossed by dark branching lanes of dust">
+                <span class="vf-c"></span>
+            </div>
+            <figcaption>
+                <span class="id"><span>Milky Way Core</span><span>Wide Field Instrument, 28 fields</span><span>Released 7 December 2026</span></span>
+                <span>About 300 million stars in a 10-gigapixel mosaic, the largest of the seven first images,
+                captured in under a day. The dark lanes are dust: the same raw material as section 03, seen against the light.</span>
+                <span class="cr">Credit: NASA, STScI, Caltech/IPAC; Image Processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)</span>
+            </figcaption>
+        </figure>
+
+        <figure class="vf reveal" data-id="Fornax A" data-yr="2026">
+            <div class="vf-in">
+                <img src="/img/post/photography/roman-fornax.jpg" width="1600" height="900" loading="lazy"
+                     alt="Roman's Fornax A: a large smooth galaxy surrounded by faint shells and loops of stars, a smaller spiral galaxy to its left">
+                <span class="vf-c"></span>
+            </div>
+            <figcaption>
+                <span class="id"><span>Fornax A, NGC 1316</span><span>Wide Field Instrument</span><span>Released 7 December 2026</span></span>
+                <span>About 65 million light-years away, beside the spiral NGC 1317. The faint shells are stars thrown out by
+                a merger that began around 3 billion years ago, caught in a single 9-hour view.</span>
+                <span class="cr">Credit: NASA, STScI, Caltech/IPAC; Image Processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)</span>
+            </figcaption>
+        </figure>
+
+        <figure class="vf reveal" data-id="Large Magellanic Cloud" data-yr="2026">
+            <div class="vf-in">
+                <img src="/img/post/photography/roman-lmc.jpg" width="1600" height="900" loading="lazy"
+                     alt="Roman's view of the Large Magellanic Cloud's bar: millions of orange stars with curls of violet glowing gas">
+                <span class="vf-c"></span>
+            </div>
+            <figcaption>
+                <span class="id"><span>Large Magellanic Cloud Core</span><span>Wide Field Instrument, all 8 filters</span><span>Released 7 December 2026</span></span>
+                <span>Observed for calibration after launch: about 28 hours, 2.5 terabytes of data, 10 to 15 million stars.</span>
+                <span class="cr">Credit: NASA, STScI, Caltech/IPAC; Image Processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA Goddard)</span>
+            </figcaption>
+        </figure>
+
+        <figure class="vf reveal" data-id="Abell 3128" data-yr="2026">
+            <div class="vf-in">
+                <img src="/img/post/photography/roman-abell.jpg" width="1600" height="1084" loading="lazy"
+                     alt="Roman's Abell 3128: a field of small white elliptical galaxies, with redder, more distant galaxies scattered between them">
+                <span class="vf-c"></span>
+            </div>
+            <figcaption>
+                <span class="id"><span>Abell 3128</span><span>Wide Field Instrument</span><span>Released 7 December 2026</span></span>
+                <span>A cluster of a few hundred galaxies about 800 million light-years away. The red and orange dots are galaxies
+                too, millions to billions of light-years farther still.</span>
+                <span class="cr">Credit: NASA, Caltech/IPAC, STScI; Image Processing: Robert Hurt (Caltech/IPAC), Alyssa Pagan (STScI), Joseph DePasquale (STScI), Dario Fadda (STScI), Vihang Mehta (Caltech/IPAC), Maxime Rizzo (NASA-GSFC)</span>
+            </figcaption>
+        </figure>
+
+        <!-- Roman and Webb on the Cosmic Cliffs. The box position was found by matching NASA's own Roman close-up
+             ("Roman Carina Cosmic Cliffs Close-Up") against the full Roman frame (scikit-image match_template, score 0.69);
+             NASA gives no coordinates or pixel scale for the Roman image, so the box is approximate.
+             Field sizes: Roman WFI 0.281 deg2 excluding gaps = 1011.6 arcmin2 (NASA WFI technical page, v1.4 March 2026);
+             NIRCam 9.7 arcmin2 (JWST User Documentation); Webb Cosmic Cliffs image 7.29 x 4.22 arcmin (ESA/Webb weic2205a).
+             1011.6 / 9.7 = 104; 1011.6 / (7.29 * 4.22) = 32.9. -->
+        <figure class="vf wb reveal" data-id="Carina, Roman and Webb" data-yr="2026">
+            <div class="vf-in">
+                <div class="wb-wide">
+                    <img src="/img/post/photography/roman-carina.jpg" width="1600" height="900" loading="lazy"
+                         alt="Roman's Carina Nebula Complex: a pale blue cavity ringed by orange clouds and dark dust. A thin box near the bottom of the cavity marks the Cosmic Cliffs">
+                    <span class="wb-box" style="left:49.9%;top:65.2%;width:15.8%;height:15.9%" aria-hidden="true"><b>Webb, 2022</b></span>
+                </div>
+                <div class="wb-pair">
+                    <div><img src="/img/post/photography/roman-carina-cliffs.jpg" width="1600" height="900" loading="lazy"
+                              alt="Roman's close-up of the Cosmic Cliffs: a ridge of orange and violet gas under a pale blue sky full of stars"><small>Roman, close-up</small></div>
+                    <div><img src="/img/post/photography/webb-cosmic-cliffs.jpg" width="1600" height="926" loading="lazy"
+                              alt="Webb's NIRCam image of the Cosmic Cliffs: the same ridge in sharp orange and brown, with many more fine structures and stars, against a deep blue sky"><small>Webb, NIRCam</small></div>
+                </div>
+                <span class="vf-c"></span>
+            </div>
+            <figcaption>
+                <span class="id"><span>Carina Nebula Complex</span><span>Roman WFI, December 2026</span><span>Webb NIRCam, 12 July 2022</span></span>
+                <span>One ridge, two telescopes. Roman&rsquo;s mini mosaic of Carina (three fields in 9 hours, about 7,500 light-years away)
+                and, near the bottom of its cavity, the &ldquo;Cosmic Cliffs&rdquo; that Webb photographed in 2022. In NASA&rsquo;s words,
+                &ldquo;Webb&rsquo;s image offers finer detail, while Roman&rsquo;s big-picture view provides cosmic context.&rdquo;
+                The two instruments do different jobs: a single field of Roman&rsquo;s Wide Field Instrument covers 0.281 square
+                degrees, about 1,012 square arcminutes, roughly a hundred times the 9.7 square arcminutes of Webb&rsquo;s NIRCam.
+                Webb&rsquo;s Cosmic Cliffs picture is itself a mosaic, about 7.3 by 4.2 arcminutes; one Roman field covers about
+                33 times that area.</span>
+                <span>The box is approximate: I placed it by matching NASA&rsquo;s own Roman close-up of the ridge against the full frame,
+                not from coordinates.</span>
+                <span class="cr">Roman: NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC; NASA Goddard for the close-up).
+                Webb: NASA, ESA, CSA, and STScI (CC BY 4.0).</span>
+            </figcaption>
+        </figure>
+
+        <hr class="ro-rule">
+
+        <!-- Conclusion -->
+        <div class="ro-sec reveal" style="margin-top:0"><small>05</small><h2>Conclusion: The Other Half of the Picture</h2></div>
+
+        <p>
+            The first post ended with a line I still like: we are stardust that learned to
+            use glass and light to admire its own origins. Writing this one, I found that
+            the sentence needed a small correction. Glass and light do not show us our
+            origins directly. Our cloud is gone; it became the Sun, the planets and the
+            grey powder on the Moon. What a telescope like Roman can show is other clouds,
+            at other stages, and leave us to put the story together.
+        </p>
+        <p>
+            So the diptych closes like this. Artemis II turned the camera round and showed
+            us where we live. Roman turns it outward again and shows us how places like
+            this get made. Between the two there is a strip of regolith lit at a low angle,
+            on the line between day and night, and someone standing on it looking up.
+        </p>
+    </article>
+
+    <section class="ro-src">
+        <h3>Sources</h3>
+        <ul>
+            <li><a href="https://science.nasa.gov/mission/roman-space-telescope/first-images/" target="_blank" rel="noopener">NASA, Nancy Grace Roman Space Telescope: First Images</a></li>
+            <li><a href="https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/" target="_blank" rel="noopener">NASA, &ldquo;NASA Releases First Images from Nancy Grace Roman Space Telescope&rdquo;, 7 December 2026</a></li>
+            <li><a href="https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-sees-stellar-melting-pot-in-carina-nebula-complex" target="_blank" rel="noopener">NASA, Roman: Carina Nebula Complex</a></li>
+            <li><a href="https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-image-of-orion-nebula-showcases-widespread-star-birth" target="_blank" rel="noopener">NASA, Roman: Orion Nebula</a></li>
+            <li><a href="https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/" target="_blank" rel="noopener">NASA, Roman: Milky Way core</a></li>
+            <li><a href="https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-captures-oddball-stars-blinking-in-large-magellanic-cloud/" target="_blank" rel="noopener">NASA, Roman: Large Magellanic Cloud</a></li>
+            <li><a href="https://science.nasa.gov/missions/roman-space-telescope/in-single-new-image-nasas-roman-captures-galaxy-in-flux" target="_blank" rel="noopener">NASA, Roman: Fornax A</a></li>
+            <li><a href="https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-cosmic-confetti-sprinkled-in-distant-galaxy-cluster/" target="_blank" rel="noopener">NASA, Roman: Abell 3128</a></li>
+            <li><a href="https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-successfully-masks-glare-of-nearby-star-beta-carinae" target="_blank" rel="noopener">NASA, Roman: Beta Carinae and the Coronagraph Instrument</a></li>
+            <li><a href="https://science.nasa.gov/moon/facts/" target="_blank" rel="noopener">NASA, Moon facts (average distance 384,400 km)</a></li>
+            <li><a href="https://science.nasa.gov/mission/hubble/" target="_blank" rel="noopener">NASA, Hubble (launch 24 April 1990)</a></li>
+            <li><a href="https://science.nasa.gov/mission/webb/webbs-first-images/" target="_blank" rel="noopener">NASA, Webb's first images (launch 25 December 2021, first images July 2022)</a></li>
+            <li><a href="https://science.nasa.gov/mission/roman-space-telescope/wfi-technical/" target="_blank" rel="noopener">NASA, Roman Wide Field Instrument technical page (field of view 0.281 square degrees)</a></li>
+            <li><a href="https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-field-of-view" target="_blank" rel="noopener">STScI, JWST User Documentation, NIRCam field of view (9.7 square arcminutes)</a></li>
+            <li><a href="https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/" target="_blank" rel="noopener">NASA, Webb: &ldquo;Cosmic Cliffs&rdquo; in the Carina Nebula (NIRCam image), 12 July 2022</a></li>
+            <li><a href="https://esawebb.org/images/weic2205a/" target="_blank" rel="noopener">ESA/Webb, weic2205a: NIRCam image of the &ldquo;Cosmic Cliffs&rdquo; in Carina (field of view 7.29 by 4.22 arcminutes)</a></li>
+            <li><a href="/posts/photography/photography-Artemisii.html">The Last Frontier of Sight, the first half of this diptych</a></li>
+        </ul>
+        <p class="ro-note">
+            Images: NASA and the institutions named in each credit, used here under the
+            <a href="https://www.nasa.gov/nasa-brand-center/" target="_blank" rel="noopener">NASA Brand &amp; Usage Guidelines</a>.
+            The Webb image is by NASA, ESA, CSA, and STScI, released by ESA/Webb under
+            <a href="https://esawebb.org/copyright/" target="_blank" rel="noopener">CC BY 4.0</a>.
+            NASA and ESA do not endorse this site or this text. The sketches over the Orion image are mine. The video is a copy of NASA's
+            coronagraph animation, converted for the web. Light travel times are rounded
+            and the geological periods next to them are my own comparison.
+        </p>
+        <div class="ro-nav">
+            <a href="/posts/photography/photography-Artemisii.html" class="back-link">Previous: The Last Frontier of Sight</a>
+            <a href="/hobbies/photography.html" class="back-link">Back to Photography</a>
+            <a href="/hobbies.html" class="back-link">All Hobbies &amp; Blog</a>
+        </div>
+    </section>
+
+    </div>
+    <div id="site-footer"></div>
+    <script src="/js/components.js?v=3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+    <script src="/js/site.js?v=3" defer></script>
+    <script>
+    (function () {
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      requestAnimationFrame(function () { document.body.classList.add('ro-on'); });
+
+      /* reading bar + FRAME counter */
+      var prog = document.getElementById('ro-prog'), cnt = document.getElementById('ro-count');
+      var idEl = document.getElementById('ro-id'), yrEl = document.getElementById('ro-yr');
+      var figs = [].slice.call(document.querySelectorAll('.vf[data-id]'));
+      var tlSec = document.getElementById('tl');
+
+      /* distance ladder */
+      var ld = document.getElementById('ld');
+      var rungs = [].slice.call(ld.querySelectorAll('li'));
+      var gauge = ld.querySelector('.ld-gauge'), bar = ld.querySelector('.ld-bar'), fill = document.getElementById('ld-fill');
+      var gv = document.getElementById('ld-v'), gn = document.getElementById('ld-n');
+      var LO = Math.log10(4.06e-8), HI = Math.log10(8e8);
+      function frac(ly) { return (Math.log10(ly) - LO) / (HI - LO); }
+      ld.classList.add('on');
+      rungs.forEach(function (r, i) {
+        var t = document.createElement('button');
+        t.type = 'button'; t.className = 'ld-tick'; t.tabIndex = -1;
+        t.style.bottom = (frac(+r.dataset.ly) * 100) + '%';
+        t.innerHTML = '<i></i><span>' + (r.dataset.short || r.dataset.id) + '</span>';
+        t.addEventListener('click', function () { r.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); });
+        bar.appendChild(t);
+      });
+      var ticks = [].slice.call(bar.querySelectorAll('.ld-tick'));
+      var curRung = -1;
+      function setRung(i) {
+        if (i === curRung) return; curRung = i;
+        rungs.forEach(function (r, k) { r.classList.toggle('is-on', k === i); });
+        ticks.forEach(function (t, k) { t.classList.toggle('is-on', k === i); });
+        var r = rungs[i];
+        fill.style.setProperty('--g', (frac(+r.dataset.ly) * 100) + '%');
+        gv.textContent = r.dataset.t; gn.textContent = 'of light travel, log scale';
+      }
+      setRung(0);
+
+      function update() {
+        var h = document.documentElement, max = h.scrollHeight - window.innerHeight;
+        prog.style.setProperty('--p', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0);
+        var mid = window.innerHeight * 0.5, cur = null;
+        // ladder rung nearest the middle
+        var best = 0, bd = 1e9;
+        rungs.forEach(function (r, k) { var b = r.getBoundingClientRect(), d = Math.abs((b.top + b.bottom) / 2 - mid); if (d < bd) { bd = d; best = k; } });
+        setRung(best);
+        var lr = ld.getBoundingClientRect();
+        if (lr.top < mid && lr.bottom > mid) {
+          var rr = rungs[best]; idEl.textContent = rr.dataset.id; yrEl.textContent = rr.dataset.t; cnt.classList.add('is-on'); return;
+        }
+        var tr = tlSec.getBoundingClientRect();
+        if (tr.top < mid && tr.bottom > mid) { cnt.classList.remove('is-on'); return; }
+        figs.forEach(function (f) { var r = f.getBoundingClientRect(); if (r.top < mid && r.bottom > mid) cur = f; });
+        if (cur) { idEl.textContent = cur.dataset.id; yrEl.textContent = cur.dataset.yr; cnt.classList.add('is-on'); }
+        else cnt.classList.remove('is-on');
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+
+      /* coronagraph: scrub through the sequence */
+      var vid = document.getElementById('ro-vid'), scrub = document.getElementById('ro-scrub');
+      var range = scrub.querySelector('input'), play = document.getElementById('ro-play');
+      if (vid) {
+        scrub.classList.add('on');
+        vid.removeAttribute('controls');
+        if (reduce) { vid.removeAttribute('autoplay'); vid.pause(); }
+        function label() { play.textContent = vid.paused ? 'Play' : 'Pause'; }
+        vid.addEventListener('timeupdate', function () { if (vid.duration) range.value = Math.round(vid.currentTime / vid.duration * 1000); });
+        vid.addEventListener('play', label); vid.addEventListener('pause', label);
+        range.addEventListener('input', function () { vid.pause(); if (vid.duration) vid.currentTime = range.value / 1000 * vid.duration; });
+        play.addEventListener('click', function () { if (vid.paused) vid.play(); else vid.pause(); });
+        label();
+      }
+
+      /* timeline */
+      tlSec.classList.add('on');
+      var items = [].slice.call(tlSec.querySelectorAll('.tl-item'));
+      var pts = [].slice.call(tlSec.querySelectorAll('.tl-pt'));
+      function pick(i) {
+        items.forEach(function (m, k) { m.classList.toggle('is-on', k === i); });
+        pts.forEach(function (b, k) { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
+      }
+      pts.forEach(function (b, i) {
+        b.addEventListener('click', function () { pick(i); });
+        b.addEventListener('keydown', function (e) {
+          var k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+          if (!k) return; e.preventDefault();
+          var n = (i + k + pts.length) % pts.length; pts[n].focus(); pick(n);
+        });
+      });
+      pick(4);
+    })();
+    </script>
+</body>
+</html>

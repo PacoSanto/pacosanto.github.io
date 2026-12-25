@@ -113,6 +113,10 @@
       display: grid; grid-template-columns: 3.5rem minmax(0,5fr) minmax(0,6fr) 9rem; gap: clamp(1rem,2.5vw,2.5rem);
       align-items: baseline; padding: clamp(1.25rem,2.5vw,2rem) 0; border-top: 1px solid var(--border); color: var(--color-ink);
     }
+    .post-row + h2 { margin-top: clamp(3.5rem,7vw,6rem); }
+    .post-row-img { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: #0b0b0d; }
+    .post-row-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @media (max-width: 860px) { .post-row-img { grid-column: 1 / -1; } }
     .track:last-of-type { border-bottom: 1px solid var(--border); }
     .track-no, .track-date { font-family: var(--font-mono); font-size: .8rem; color: var(--color-slate); }
     .track-date { text-align: right; }
@@ -318,6 +322,18 @@
 
         <section class="tracks">
             <div class="frame">
+                <!-- posts that are not a playlist go here, newest first -->
+                <h2 class="reveal">Latest post</h2>
+                <article class="pl post-row reveal">
+                    <span class="track-no">01</span>
+                    <div class="pl-text">
+                        <p class="pl-date">December 2026</p>
+                        <h3>My 2026, in letters</h3>
+                        <p>Five papers, one Moon, and a record on the sofa. It started with an inner sleeve and ended with a Moon wound like a groove.</p>
+                        <p class="pl-links"><a href="../posts/music/my-2026-in-letters.html">Read the post</a></p>
+                    </div>
+                    <a class="post-row-img" href="../posts/music/my-2026-in-letters.html" tabindex="-1" aria-hidden="true"><img src="../img/post/music/letters-2026/groove-800.webp" alt="" width="800" height="800" loading="lazy"></a>
+                </article>
                 <h2 class="reveal">Tracklist</h2>
                 <p class="pl-lede reveal">A taste of each playlist, live from Spotify. Press play on any track.</p>
                 <article class="pl reveal">

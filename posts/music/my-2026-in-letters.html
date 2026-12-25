@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>My 2026, in letters | Francesco Santoro De Vico</title>
+
+    <meta name="description" content="I took the titles and abstracts of the five papers I published in 2026 and turned them into four pictures of the Moon. It started with a record.">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="My 2026, in letters">
+    <meta property="og:description" content="I took the titles and abstracts of the five papers I published in 2026 and turned them into four pictures of the Moon. It started with a record.">
+    <meta property="og:url" content="https://fsdv.eu/posts/music/my-2026-in-letters.html">
+    <meta property="og:image" content="https://fsdv.eu/img/post/music/my-2026-in-letters-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_GB">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="My 2026, in letters">
+    <meta name="twitter:description" content="I took the titles and abstracts of the five papers I published in 2026 and turned them into four pictures of the Moon. It started with a record.">
+    <meta name="twitter:url" content="https://fsdv.eu/posts/music/my-2026-in-letters.html">
+    <meta name="twitter:image" content="https://fsdv.eu/img/post/music/my-2026-in-letters-og.jpg">
+
+    <link rel="stylesheet" href="/css/style.css?v=3">
+
+    <style>
+    /* ─────────────────────────────────────────────────────────────
+       My 2026, in letters
+
+       Signature: the page is the inner sleeve. Every scene takes the
+                  exact paper of its picture, so the square has no edge
+                  and picture and text sit on the same sheet. Hard cuts
+                  between one sheet and the next.
+       Sides:     Night bleeds off the left of its square, so it sits on
+                  the left edge of the page. Regolith crumbles to the
+                  lower left, so it sits on the right and falls towards
+                  the text.
+       Tokens:    --paper / --ink / --accent, set again by each scene.
+       No Lenis, no site.js, no .reveal: the only thing that moves is
+       the record in scene 3, and only if you press play.
+       ───────────────────────────────────────────────────────────── */
+    body.ltr { background: #07090e; font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+    .ltr main { overflow-x: clip; }
+    .ltr .site-footer { margin-top: 0; }
+
+    .ltr .scene, .ltr .viewer { --bar: 64px; --paper: #07090e; --ink: #f4f0e6; --accent: #ff7a1a; background: var(--paper); color: var(--ink); }
+    .ltr .scene-map      { --paper: #efe8d8; --ink: #2a2320; --accent: #a92f2b; }
+    .ltr .scene-groove   { --paper: #0b0b0d; --ink: #f4f0e6; --accent: #ff8a3c; }
+    .ltr .scene-regolith { --paper: #f3f0ea; --ink: #15171c; --accent: #15171c; }
+    .ltr .scene-end      { --paper: #f3f0ea; --ink: #15171c; --accent: #a92f2b; }
+    .ltr .scene ::selection { background: var(--accent); color: var(--paper); }
+
+    .ltr .scene p, .ltr .scene li { font-size: 1.16rem; line-height: 1.65; color: inherit; margin: 0 0 1.15em; }
+    .ltr .scene h1, .ltr .scene h2 { font-family: var(--font-display); font-weight: 300; color: var(--ink); margin: 0; text-wrap: balance; }
+    .ltr .scene h1 { font-size: clamp(3.9rem, 10.5vw, 10.5rem); line-height: .88; letter-spacing: -.025em; }
+    .ltr .scene h2 { font-size: clamp(2.9rem, 5.2vw, 5rem); line-height: 1; margin-bottom: .55em; color: var(--accent); font-variant-numeric: lining-nums; }
+    .ltr .scene a:not(.open, .back-link) { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+    .ltr .scene a:not(.open, .back-link):hover { text-decoration-thickness: 2px; }
+    .ltr .scene a:focus-visible, .ltr .scene button:focus-visible,
+    .ltr .viewer button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .ltr .scene a.open:focus-visible { outline-offset: -4px; }
+    .ltr .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    /* ── phone and tablet: picture first, words below ── */
+    .ltr figure { margin: 0; }
+    .ltr .pic { position: relative; }
+    .ltr .open { display: block; cursor: zoom-in; }
+    .ltr .open img { display: block; width: 100%; height: auto; max-width: none; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+    .ltr figcaption { font-family: var(--font-mono); font-size: .8rem; font-style: normal; line-height: 1.6; text-align: left; color: var(--ink); margin: 0; max-width: 33rem; }
+    .ltr .loupe, .ltr .turn { position: absolute; bottom: clamp(.6rem, 1.6vw, 1.4rem); height: 44px; background: var(--paper); color: var(--ink); border: 1px solid currentColor; border-radius: 22px; }
+    .ltr .loupe { right: clamp(.6rem, 1.6vw, 1.4rem); width: 44px; padding: 10px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+    .ltr .scene-night .loupe { bottom: auto; top: 17%; }   /* clear of the astronaut */
+    .ltr .open:hover .loupe { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+    .ltr .words, .ltr figcaption { margin-inline: auto; width: calc(100% - 2 * var(--gutter)); }
+    .ltr .words { max-width: 33rem; }
+    .ltr figcaption { padding-top: 1.1rem; }
+    .ltr .scene .words { padding-block: clamp(2.6rem, 7vw, 4rem) clamp(4rem, 12vw, 7rem); }
+    .ltr .words > :last-child { margin-bottom: 0; }
+
+    .ltr .scene-intro .title { width: calc(100% - 2 * var(--gutter)); max-width: 33rem; margin-inline: auto; padding-top: 118px; }
+    .ltr .scene-intro .sub { font-family: var(--font-display); font-size: clamp(1.6rem, 2.5vw, 2.3rem); line-height: 1.2; margin: .9em 0 .7em; }
+    .ltr .scene-intro .when { font-family: var(--font-mono); font-size: .85rem; color: var(--accent); margin: 0; }
+    .ltr .scene-intro .when span + span { margin-left: 1.5em; }
+    .ltr .scene .back-link { color: var(--ink); text-decoration: none; margin-bottom: clamp(3rem, 9vh, 6rem); }
+    .ltr .scene .back-link:hover { color: var(--accent); }
+
+    /* The faint letters around the Moon stop 28px short of the square and
+       would draw its edge on the page: they fade out here. The viewer
+       shows the picture whole. */
+    .ltr .scene-map .open img { mask-image: radial-gradient(circle, #000 49cqw, transparent 56cqw); }
+    .ltr .pic { container-type: inline-size; }
+
+    .ltr .open, .ltr .scene-pic { scroll-margin-top: var(--bar); }
+
+    /* ── the record ── */
+    .ltr .scene-groove .open img { clip-path: circle(47.5%); animation: ltr-turn 150s linear infinite paused; }
+    .ltr .scene-groove.is-on .open img { animation-play-state: running; }
+    @keyframes ltr-turn { to { transform: rotate(360deg); } }
+    .ltr .turn { left: clamp(.6rem, 1.6vw, 1.4rem); display: inline-flex; align-items: center; gap: .55rem; padding: 0 1.1rem 0 .9rem; font: 600 .95rem var(--font-body); cursor: pointer; }
+    .ltr .turn[hidden] { display: none; }
+    .ltr .turn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .ltr .turn svg { width: 16px; height: 16px; fill: currentColor; }
+    .ltr .turn .i-pause, .ltr .is-on .turn .i-play { display: none; }
+    .ltr .is-on .turn .i-pause { display: block; }
+    @media (prefers-reduced-motion: reduce) {
+        .ltr .turn { display: none; }
+        .ltr .scene-groove .open img { animation: none; }
+    }
+
+    /* ── desktop: picture stays, words scroll ── */
+    @media (min-width: 960px) {
+        .ltr .scene { --pic: min(60vw, 100svh - var(--bar)); }
+        .ltr .scene-intro, .ltr .scene-pic { display: grid; grid-template-columns: 60fr 40fr; }
+        .ltr .scene-pic { grid-template-rows: auto 1fr; }
+        .ltr .scene-pic figure { display: contents; }
+        .ltr .pic { grid-column: 1; grid-row: 1 / -1; position: sticky; top: calc(var(--bar) + (100svh - var(--bar) - var(--pic)) / 2); width: var(--pic); height: var(--pic); align-self: start; justify-self: center; }
+        .ltr .scene-night .pic { justify-self: start; margin-left: calc(var(--pic) * -.014); }   /* its Moon runs off the page */
+        .ltr .scene .words { grid-column: 2; grid-row: 1; width: auto; margin: 0; padding: 30svh var(--gutter) 0 clamp(1rem, 2vw, 2.5rem); max-width: 38rem; }
+        .ltr .scene-pic figcaption { grid-column: 2; grid-row: 2; width: auto; margin: 0; padding: 2.4rem var(--gutter) 42svh clamp(1rem, 2vw, 2.5rem); max-width: 38rem; }
+
+        .ltr .scene-pic.flip { grid-template-columns: 40fr 60fr; }
+        .ltr .flip .pic { grid-column: 2; }
+        .ltr .scene.flip .words, .ltr .scene-pic.flip figcaption { grid-column: 1; justify-self: end; width: 100%; padding-left: var(--gutter); padding-right: clamp(1rem, 2vw, 2.5rem); }
+
+        .ltr .scene-intro { min-height: 100svh; }
+        .ltr .scene-intro .title { position: sticky; top: 0; align-self: start; width: auto; max-width: none; margin: 0; padding: 130px clamp(1rem, 3vw, 3rem) 3rem max(var(--gutter), (100vw - var(--frame)) / 2 + var(--gutter)); }
+        .ltr .scene-intro .words { padding-block: 34svh 16svh; }
+    }
+
+    /* ── closing sheet ── */
+    .ltr .scene-end { padding: clamp(4rem, 12vh, 8rem) 0 clamp(4rem, 10vw, 7rem); }
+    .ltr .scene-end > * { width: calc(100% - 2 * var(--gutter)); max-width: 33rem; margin-inline: auto; }
+    .ltr .scene-end .bye p { font-size: 1.3rem; }
+    .ltr .scene-end h2 { font-size: clamp(2.1rem, 3.4vw, 3rem); }
+    .ltr .papers, .ltr .credits { margin-top: clamp(3.5rem, 8vw, 6rem); }
+    .ltr .papers ol { margin: 0; padding-left: 1.6em; list-style: decimal; }
+    .ltr .papers li::marker { color: var(--accent); }
+    .ltr .papers a { overflow-wrap: anywhere; }
+    .ltr .post-end { display: flex; flex-wrap: wrap; gap: .8rem 2.5rem; margin-top: 3.5rem; }
+    .ltr .scene .post-end .back-link { margin: 0; }
+
+    /* ── viewer ── */
+    .ltr .viewer { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; }
+    .ltr .viewer::backdrop { background: #000; }
+    .ltr .stage { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+    .ltr .stage:active { cursor: grabbing; }
+    .ltr .stage:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+    .ltr .stage img { position: absolute; left: 0; top: 0; width: 2160px; height: 2160px; max-width: none; margin: 0; border: 0; border-radius: 0; box-shadow: none; transform-origin: 0 0; pointer-events: none; }
+    .ltr .tools { position: absolute; right: max(.8rem, env(safe-area-inset-right)); top: max(.8rem, env(safe-area-inset-top)); display: flex; gap: .4rem; }
+    .ltr .tools button { min-width: 44px; height: 44px; padding: 0 .9rem; font: 600 1rem/1 var(--font-body); background: var(--paper); color: var(--ink); border: 1px solid currentColor; border-radius: 22px; cursor: pointer; }
+    .ltr .tools button:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    </style>
+</head>
+<body class="has-cover ltr">
+    <div id="site-header"></div>
+
+    <main>
+        <!-- ========== INTRO ========== -->
+        <section class="scene scene-intro">
+            <header class="title">
+                <a href="/hobbies/geology.html" class="back-link">Back to Geology</a>
+                <h1>My 2026, in letters</h1>
+                <p class="sub">Five papers, one Moon, and a record on the sofa</p>
+                <p class="when"><span>Science, music, photography</span> <span>December 2026</span></p>
+            </header>
+            <div class="words">
+                <p>It is Christmas, I am on the sofa, and <em>Calcinacci</em> by Fulminacci is playing. As always with a new record, I pull out the inner sleeve to read along. This one is a wall of words: all the lyrics of the album, set tight in four columns, with colour running across the letters and a picture coming out of them.</p>
+                <p>I looked at it for a long time. Then I thought: he did this with his texts. What are mine?</p>
+                <p>The honest answer is abstracts. This year my name is on five papers: mud bricks from Iraq, volcanic deposits from Etna, a lava tube in Lanzarote, minerals that capture rare earths, and binders made from simulated lunar soil. An abstract is the part of our work that most people read, and usually the only one. Nobody has ever framed one.</p>
+                <p>So I took all five, titles included, and tried to make something out of them. The Moon was the easy choice. I work on it, and this year four people flew around it and sent back the photographs I used here.</p>
+                <p>You can open every picture and zoom in. It is all text.</p>
+            </div>
+        </section>
+
+        <!-- ========== 1. NIGHT ========== -->
+        <section class="scene scene-pic scene-night" id="night" aria-labelledby="night-h">
+            <figure>
+                <div class="pic">
+                    <a class="open" href="/img/post/music/letters-2026/night-full.webp" data-name="1. Night">
+                        <img src="/img/post/music/letters-2026/night-1400.webp"
+                             srcset="/img/post/music/letters-2026/night-800.webp 800w, /img/post/music/letters-2026/night-1400.webp 1400w, /img/post/music/letters-2026/night-2160.webp 2160w"
+                             sizes="(min-width: 960px) min(60vw, 100vh - 64px), 100vw"
+                             width="2160" height="2160" fetchpriority="high" decoding="async"
+                             alt="Close-up of the Moon drawn entirely with lines of text on a black sky, with a small astronaut and an orange 2026.">
+                        <span class="sr">Open full screen and zoom</span>
+                        <svg class="loupe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg>
+                    </a>
+                </div>
+                <figcaption>Titles and abstracts repeated almost four times. Photo: NASA, art002e012183.</figcaption>
+            </figure>
+            <div class="words">
+                <h2 id="night-h">1. Night</h2>
+                <p>This was the first idea, and it is the most classic one. A black sky, a big Moon, a small astronaut waving from the corner. The brightness of the photograph decides how bold and how light each letter is, and nothing else is drawn.</p>
+                <p>The dark patch near the bottom is Orientale, an impact basin more than 900 km wide. Here it is made of sentences about gypsum, adobe and seismic waves.</p>
+            </div>
+        </section>
+
+        <!-- ========== 2. MAP ========== -->
+        <section class="scene scene-pic scene-map flip" id="map" aria-labelledby="map-h">
+            <figure>
+                <div class="pic">
+                    <a class="open" href="/img/post/music/letters-2026/map-full.webp" data-name="2. Map">
+                        <img src="/img/post/music/letters-2026/map-1400.webp"
+                             srcset="/img/post/music/letters-2026/map-800.webp 800w, /img/post/music/letters-2026/map-1400.webp 1400w, /img/post/music/letters-2026/map-2160.webp 2160w"
+                             sizes="(min-width: 960px) min(60vw, 100vh - 64px), 100vw"
+                             width="2160" height="2160" loading="lazy" decoding="async"
+                             alt="Full Moon made of text on cream paper, divided into areas of purple, red, ochre, green and blue.">
+                        <span class="sr">Open full screen and zoom</span>
+                        <svg class="loupe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg>
+                    </a>
+                </div>
+                <figcaption>Five colours, from the darkest to the brightest areas of the photograph. Photo: NASA, art002e009057.</figcaption>
+            </figure>
+            <div class="words">
+                <h2 id="map-h">2. Map</h2>
+                <p>Then I went back to the sleeve. It was in colour, and my Moon was not.</p>
+                <p>So here is the second one, on cream paper, with the colour cutting straight through the letters as it does on the record. Any geologist will see a geological map and look for the legend. There isn't one: the colours only follow how bright the surface is in the photograph. Please do not cite it.</p>
+            </div>
+        </section>
+
+        <!-- ========== 3. GROOVE ========== -->
+        <section class="scene scene-pic scene-groove" id="groove" aria-labelledby="groove-h">
+            <figure>
+                <div class="pic">
+                    <a class="open" href="/img/post/music/letters-2026/groove-full.webp" data-name="3. Groove">
+                        <img src="/img/post/music/letters-2026/groove-1400.webp"
+                             srcset="/img/post/music/letters-2026/groove-800.webp 800w, /img/post/music/letters-2026/groove-1400.webp 1400w, /img/post/music/letters-2026/groove-2160.webp 2160w"
+                             sizes="(min-width: 960px) min(60vw, 100vh - 64px), 100vw"
+                             width="2160" height="2160" loading="lazy" decoding="async"
+                             alt="Moon drawn by a single spiral of text on a black background, like the groove of a vinyl record, with paper titles in orange.">
+                        <span class="sr">Open full screen and zoom</span>
+                        <svg class="loupe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg>
+                    </a>
+                    <button type="button" class="turn" hidden><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg><span>Play</span></button>
+                </div>
+                <figcaption>One line of text, about three times through the five abstracts. Paper titles in orange. Photo: NASA, art002e009057.</figcaption>
+            </figure>
+            <div class="words">
+                <h2 id="groove-h">3. Groove</h2>
+                <p>A record is one long line, wound around a centre. So is this. It starts in the middle and runs outwards without a break, and the orange arcs are the titles, like the gaps between tracks.</p>
+                <p>This is the one that looks most like me. On one side there is the music, and the records I keep buying. On the other there is planetary geology, which is what I am paid for at the moment. For once they fit on the same disc.</p>
+                <p>(A real record plays from the edge inwards. I know. Let me have this one.)</p>
+            </div>
+        </section>
+
+        <!-- ========== 4. REGOLITH ========== -->
+        <section class="scene scene-pic scene-regolith flip" id="regolith" aria-labelledby="regolith-h">
+            <figure>
+                <div class="pic">
+                    <a class="open" href="/img/post/music/letters-2026/regolith-full.webp" data-name="4. Regolith">
+                        <img src="/img/post/music/letters-2026/regolith-1400.webp"
+                             srcset="/img/post/music/letters-2026/regolith-800.webp 800w, /img/post/music/letters-2026/regolith-1400.webp 1400w, /img/post/music/letters-2026/regolith-2160.webp 2160w"
+                             sizes="(min-width: 960px) min(60vw, 100vh - 64px), 100vw"
+                             width="2160" height="2160" loading="lazy" decoding="async"
+                             alt="Moon made of scattered black letters on off-white paper, crumbling into dust towards the lower left.">
+                        <span class="sr">Open full screen and zoom</span>
+                        <svg class="loupe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg>
+                    </a>
+                </div>
+                <figcaption>7,001 characters, each used once. Photo: NASA, art002e009057.</figcaption>
+            </figure>
+            <div class="words">
+                <h2 id="regolith-h">4. Regolith</h2>
+                <p>In the last picture there are no lines left to read. Every character of the five abstracts is there, 7,001 of them, and each one is used exactly once. On one side they still hold together as a Moon. On the other they come loose and drift away.</p>
+                <p>Regolith is what you get when a surface is broken up for long enough. It is also the material I have worked on for the last two years, and my contract is about to end. I did not plan the connection, but I saw it as soon as the picture was finished. It is the most abstract of the four, the most nostalgic, and the furthest from research. Maybe I needed that distance.</p>
+                <p>It is also the most beautiful, I think. If this year had a cover, it would be this one.</p>
+            </div>
+        </section>
+
+        <!-- ========== CLOSING ========== -->
+        <section class="scene scene-end">
+            <div class="bye">
+                <p><em>Calcinacci</em> means rubble, the bits of plaster left on the floor when you knock something down. I only thought about it at the end, with a crumbling Moon on the screen and the record still on the turntable.</p>
+                <p>Rubble is not a bad place to start. Half of my work is about taking loose material and finding a way to make it hold together.</p>
+                <p>This Christmas I tried to do it with words. Thank you to everyone who wrote those abstracts with me, because very few of these letters are only mine.</p>
+                <p>Merry Christmas and happy holidays.</p>
+                <p>Francesco</p>
+            </div>
+            <div class="papers">
+                <h2>The five papers</h2>
+                <ol>
+                    <li><em>Chemical-mineralogical features and physical properties of archaeological adobe: The evidence from Tell Zurghul/Nigin (Dhi Qar, Iraq)</em>. PLOS ONE. <a href="https://doi.org/10.1371/journal.pone.0342009" target="_blank" rel="noopener">https://doi.org/10.1371/journal.pone.0342009</a></li>
+                    <li><em>Volcanic deposits from mount Etna (Italy) as high-fidelity lunar simulants for In-Situ Resource Utilization (ISRU) applications</em>. Materials Today Advances. <a href="https://doi.org/10.1016/j.mtadv.2025.100678" target="_blank" rel="noopener">https://doi.org/10.1016/j.mtadv.2025.100678</a></li>
+                    <li><em>Coupling Seismic, Gravity and Magnetic Surveys for the Investigation of Planetary Lava Tubes: A Terrestrial Analog Case Study in Lanzarote (Spain)</em>. JGR: Planets. <a href="https://doi.org/10.1029/2026JE009802" target="_blank" rel="noopener">https://doi.org/10.1029/2026JE009802</a></li>
+                    <li><em>Insights into the mechanisms of REE removal by structurally analogous gypsum and brushite phases</em>. Chemical Geology. <a href="https://doi.org/10.1016/j.chemgeo.2026.123304" target="_blank" rel="noopener">https://doi.org/10.1016/j.chemgeo.2026.123304</a></li>
+                    <li><em>Role of amorphous phase, temperature fluctuations, and vacuum, on the performance of alkali-activated lunar regolith simulants</em>. Materials and Structures. <a href="https://doi.org/10.1617/s11527-026-03243-w" target="_blank" rel="noopener">https://doi.org/10.1617/s11527-026-03243-w</a></li>
+                </ol>
+            </div>
+            <div class="credits">
+                <h2>Credits</h2>
+                <p>Inspired by the inner sleeve of <em>Calcinacci</em> by Fulminacci (2026), graphic design and art direction by Andrea Santaterra and Lorenzo Silvestri x Bendo. Moon photographs: NASA, Artemis II crew, April 2026 (<a href="https://www.nasa.gov/image-detail/amf-art002e012183/" target="_blank" rel="noopener">art002e012183</a> and <a href="https://www.nasa.gov/image-article/the-near-side-of-the-moon/" target="_blank" rel="noopener">art002e009057</a>).</p>
+            </div>
+            <nav class="post-end" aria-label="More pages">
+                <a href="/hobbies/geology.html" class="back-link">Back to Geology</a>
+                <a href="/hobbies/music.html" class="back-link">Back to Music</a>
+                <a href="/hobbies/photography.html" class="back-link">Back to Photography</a>
+                <a href="/hobbies.html" class="back-link">All Hobbies &amp; Blog</a>
+            </nav>
+        </section>
+    </main>
+
+    <dialog class="viewer" id="viewer">
+        <div class="stage" tabindex="0" role="group" aria-label="Picture. Arrow keys move it, plus and minus zoom, zero shows it whole."><img alt="" width="2160" height="2160"></div>
+        <div class="tools">
+            <button type="button" data-do="out" aria-label="Zoom out">&minus;</button>
+            <button type="button" data-do="in" aria-label="Zoom in">+</button>
+            <button type="button" data-do="fit">Whole</button>
+            <button type="button" data-do="close">Close</button>
+        </div>
+    </dialog>
+
+    <div id="site-footer"></div>
+    <script src="/js/components.js?v=3"></script>
+    <script>
+    (function () {
+        /* ── the record: starts paused ── */
+        var groove = document.getElementById('groove'), turn = groove.querySelector('.turn'), word = turn.querySelector('span');
+        turn.hidden = false;
+        turn.addEventListener('click', function () {
+            word.textContent = groove.classList.toggle('is-on') ? 'Pause' : 'Play';
+        });
+
+        /* ── the viewer: without <dialog> or JS the link opens the file itself ── */
+        var box = document.getElementById('viewer');
+        if (!box.showModal) return;
+        var N = 2160, MAX = 4, stage = box.querySelector('.stage'), img = stage.querySelector('img');
+        var s = 1, x = 0, y = 0, fitted = true, from = null, job = 0, pts = new Map();
+
+        function fit() { return Math.min(stage.clientWidth, stage.clientHeight) / N; }
+        function draw() {
+            var w = stage.clientWidth, h = stage.clientHeight, d = N * s;
+            x = d <= w ? (w - d) / 2 : Math.min(0, Math.max(w - d, x));
+            y = d <= h ? (h - d) / 2 : Math.min(0, Math.max(h - d, y));
+            img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+        }
+        function zoom(k, cx, cy) {
+            if (cx === undefined) { cx = stage.clientWidth / 2; cy = stage.clientHeight / 2; }
+            var f = fit(), n = Math.min(MAX, Math.max(f, s * k));
+            x = cx - (cx - x) * n / s; y = cy - (cy - y) * n / s; s = n; fitted = n <= f * 1.001;
+            draw();
+        }
+        function whole() { s = fit(); fitted = true; draw(); }
+
+        function open(a) {
+            var small = a.querySelector('img'), mine = ++job, full = new Image();
+            from = a;
+            box.className = 'viewer ' + a.closest('.scene').className.match(/scene-(?:night|map|groove|regolith)/)[0];
+            box.setAttribute('aria-label', a.dataset.name);
+            img.alt = small.alt;
+            img.src = small.currentSrc || small.src;
+            full.onload = function () { if (mine === job) img.src = full.src; };
+            full.src = a.href;
+            box.showModal();
+            whole();
+            stage.focus({ preventScroll: true });
+        }
+        document.querySelectorAll('.ltr .open').forEach(function (a) {
+            a.addEventListener('click', function (e) {
+                if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+                e.preventDefault(); open(a);
+            });
+        });
+        box.addEventListener('close', function () {
+            job++; pts.clear(); img.removeAttribute('src');
+            if (from) from.focus({ preventScroll: true });
+        });
+        box.querySelector('.tools').addEventListener('click', function (e) {
+            var b = e.target.closest('button'); if (!b) return;
+            ({ out: function () { zoom(1 / 1.5); }, in: function () { zoom(1.5); }, fit: whole, close: function () { box.close(); } })[b.dataset.do]();
+        });
+        box.addEventListener('keydown', function (e) {
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            var p = 90, k = { ArrowLeft: [p, 0], ArrowRight: [-p, 0], ArrowUp: [0, p], ArrowDown: [0, -p] }[e.key];
+            if (k) { x += k[0]; y += k[1]; draw(); }
+            else if (e.key === '+' || e.key === '=') zoom(1.5);
+            else if (e.key === '-') zoom(1 / 1.5);
+            else if (e.key === '0') whole();
+            else return;
+            e.preventDefault();
+        });
+        stage.addEventListener('wheel', function (e) {
+            e.preventDefault();
+            zoom(Math.exp(-e.deltaY * (e.deltaMode ? 16 : 1) * (e.ctrlKey ? .01 : .0018)), e.clientX, e.clientY);
+        }, { passive: false });
+        stage.addEventListener('dblclick', function (e) { if (fitted) zoom(1.5 / s, e.clientX, e.clientY); else whole(); });
+
+        /* one pointer pans, two pinch */
+        function mid() {
+            var p = Array.from(pts.values()), a = p[0], b = p[1] || a;
+            return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) };
+        }
+        stage.addEventListener('pointerdown', function (e) {
+            if (e.button || pts.size > 1) return;
+            pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+        });
+        stage.addEventListener('pointermove', function (e) {
+            if (!pts.has(e.pointerId)) return;
+            var a = mid(); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); var b = mid();
+            x += b.x - a.x; y += b.y - a.y;
+            if (pts.size === 2 && a.d > 0 && b.d > 0) zoom(b.d / a.d, b.x, b.y); else draw();
+        });
+        ['pointerup', 'pointercancel'].forEach(function (t) { stage.addEventListener(t, function (e) { pts.delete(e.pointerId); }); });
+        window.addEventListener('resize', function () { if (box.open) { if (fitted) whole(); else zoom(1); } });
+    })();
+    </script>
+</body>
+</html>
